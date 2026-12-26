@@ -1,0 +1,50 @@
+[03:06:44.109] [INFO] === Sheep loader run premain at 2026-12-27 03:06:44 ===
+[03:06:44.113] [INFO] Sheep loader 0.9.0 (API 0.9.0) starting
+[03:06:44.113] [INFO] Game root: Z:\home\sheep_mc\aoh3-system
+[03:06:44.113] [INFO] Mod root: Z:\home\sheep_mc\aoh3-system\sheep-mod
+[03:06:44.114] [INFO] JRE: 1.8.0_191 (Java HotSpot(TM) 64-Bit Server VM, amd64)
+[03:06:56.021] [INFO] Adapter: aoh3-win32-20241025 (Age of History 3 (Windows x86, 2024-10-25 build))
+[03:06:56.021] [INFO] aoh3.exe sha256: 7621b2a7874c507d5e1bd86ef0ff3edf017222e94e33fcd0eb37b94bbec5fecc
+[03:06:56.038] [INFO] Classpath += sheep-api.jar (mod sheep.api)
+[03:06:56.038] [INFO] Classpath += sheep-fontfix.jar (mod sheep.fontfix)
+[03:06:56.199] [INFO] Registered Mixin config sheep-api.mixins.json from sheep.api
+[03:06:56.201] [INFO] Registered Mixin config sheep.fontfix.mixins.json from sheep.fontfix
+[03:06:56.203] [INFO] Registered Mixin config sheep.fontfix.encoding.mixins.json from sheep.fontfix
+[03:06:56.203] [INFO] Mixin subsystem ready
+[03:06:56.522] [INFO] [mod:sheep.api] Sheep API 0.9.0 initializing
+[03:06:56.554] [INFO] Mod initializer finished: sheep.api 0.9.0 (sheep.api.SheepApiMod)
+[03:06:56.559] [INFO] [mod:sheep.fontfix] [fontfix] init v0.1.0 (independent implementation; no Finality Framework code); defaultCharset=windows-1252, prewarm=true, loadedMods=[sheep.api@0.9.0, sheep.fontfix@0.1.0]
+[03:06:56.862] [INFO] Mod initializer finished: sheep.fontfix 0.1.0 (sheep.fontfix.FontFixMod)
+[03:06:57.030] [INFO] Registered language overlay from xuanxing.zh_cn: lang/civilizations/cn_sp.properties (Z:\home\sheep_mc\aoh3-system\sheep-mod\zh-cn-xuanxing-v2.34\lang\civilizations\cn_sp.properties) -> game/languages/civilizations/Bundle_cn_sp.properties
+[03:06:57.036] [INFO] Registered language overlay from xuanxing.zh_cn: lang/cn_sp.properties (Z:\home\sheep_mc\aoh3-system\sheep-mod\zh-cn-xuanxing-v2.34\lang\cn_sp.properties) -> game/languages/Bundle_cn_sp.properties
+[03:06:57.036] [INFO] Registered language overlay from xuanxing.zh_cn: lang/loading/default.properties (Z:\home\sheep_mc\aoh3-system\sheep-mod\zh-cn-xuanxing-v2.34\lang\loading\default.properties) -> game/languages/loading/Bundle.properties
+[03:06:57.036] [INFO] Overlay index: 912 file path(s), 0 patch target(s), 3 language target(s) from 3 mod(s) in 170 ms
+[03:06:57.036] [INFO] Enabled mods (load order, low to high): sheep.api@0.9.0 [init] [mixins=1] -> sheep.fontfix@0.1.0 [init] [mixins=2] -> xuanxing.zh_cn@2.34.0 [data]
+[03:06:57.037] [INFO] Loader boot complete; mixin configs=3, code mods=3
+[03:06:58.429] [INFO] Installed overlay file system wrapper
+[03:06:58.778] [INFO] Steam client not running or disabled: skipping Steam/Workshop initialization; local mods are still available
+[03:06:59.016] [INFO] [mod:sheep.fontfix] [fontfix] scan: language=cn_sp, files=7, uniqueChars=2821, duplicateKeys=418, continuations=6, encodings={UTF-8=7}
+[03:07:01.157] [INFO] [mod:sheep.fontfix] [fontfix] font ui 'SourceHanSerifSC-SemiBold.otf' size=6 primary=game:SourceHanSerifSC-SemiBold.otf glyphs=2821 pages=1 pageSize=1024 fallback=3 timeMs=2140
+[03:07:01.352] [INFO] [mod:sheep.fontfix] [fontfix] input wrapper installed (Ctrl+V paste for naming boxes)
+[03:07:01.364] [INFO] [mod:sheep.fontfix] [fontfix] FileHandle.readString auto-encoding probe: ACTIVE (defaultCharset=windows-1252)
+[03:07:01.364] [INFO] [mod:sheep.fontfix] [fontfix] random-name encoding sample: hasCjk=true sample="迈松;拉贾布;穆德里克;"
+[03:07:01.411] [INFO] [mod:sheep.fontfix] [fontfix][stress] vanilla-eager-1024-size20 chars=500 pages=1 atlasMiB=4 missing=0 timeMs=45
+[03:07:01.595] [INFO] [mod:sheep.fontfix] [fontfix][stress] vanilla-eager-1024-size20 chars=2000 pages=1 atlasMiB=4 missing=0 timeMs=182
+[03:07:02.103] [INFO] [mod:sheep.fontfix] [fontfix][stress] vanilla-eager-1024-size20 chars=5000 pages=3 atlasMiB=12 missing=0 timeMs=507
+[03:07:03.021] [INFO] [mod:sheep.fontfix] [fontfix][stress] vanilla-eager-1024-size20 chars=9000 pages=4 atlasMiB=16 missing=0 timeMs=916
+[03:07:05.277] [INFO] [mod:sheep.fontfix] [fontfix][stress] vanilla-eager-1024-size20 chars=20000 pages=9 atlasMiB=36 missing=0 timeMs=2252
+[03:07:05.580] [INFO] [mod:sheep.fontfix] [fontfix][stress] vanilla-eager-1024-size128-border2 chars=200 pages=3 atlasMiB=12 missing=0 timeMs=262
+[03:07:06.192] [INFO] [mod:sheep.fontfix] [fontfix][stress] vanilla-eager-1024-size128-border2 chars=600 pages=10 atlasMiB=40 missing=0 timeMs=610
+[03:07:07.363] [INFO] [mod:sheep.fontfix] [fontfix][stress] vanilla-eager-1024-size128-border2 chars=1200 pages=19 atlasMiB=76 missing=0 timeMs=1168
+[03:07:07.546] [INFO] [mod:sheep.fontfix] [fontfix][stress] incremental-cache-bug initialPages=1 finalPages=2 cacheAddAfterNewPage=ok
+[03:07:07.728] [INFO] [mod:sheep.fontfix] [fontfix][stress] sheep-fontfix-lazy afterCacheCreated glyphs=2000 pages=1->1 cache=ok
+[03:07:07.737] [INFO] Game ready (mods active=3, mixin configs=3)
+[03:07:08.140] [INFO] [mod:sheep.fontfix] [fontfix] font ui 'SourceHanSerifSC-SemiBold.otf' size=18 primary=game:SourceHanSerifSC-SemiBold.otf glyphs=2821 pages=1 pageSize=2048 fallback=3 timeMs=284
+[03:07:08.432] [INFO] [mod:sheep.fontfix] [fontfix] font ui 'SourceHanSerifSC-SemiBold.otf' size=18 primary=game:SourceHanSerifSC-SemiBold.otf glyphs=2821 pages=1 pageSize=2048 fallback=3 timeMs=254
+[03:07:08.707] [INFO] [mod:sheep.fontfix] [fontfix] font ui 'SourceHanSerifSC-SemiBold.otf' size=18 primary=game:SourceHanSerifSC-SemiBold.otf glyphs=2821 pages=1 pageSize=2048 fallback=3 timeMs=261
+[03:07:08.967] [INFO] [mod:sheep.fontfix] [fontfix] font ui 'SourceHanSerifSC-SemiBold.otf' size=17 primary=game:SourceHanSerifSC-SemiBold.otf glyphs=2821 pages=1 pageSize=2048 fallback=3 timeMs=255
+[03:07:09.230] [INFO] [mod:sheep.fontfix] [fontfix] font army 'SourceHanSerifSC-SemiBold.otf' size=17 primary=game:SourceHanSerifSC-SemiBold.otf glyphs=2821 pages=1 pageSize=2048 fallback=3 timeMs=263
+[03:07:09.469] [INFO] [mod:sheep.fontfix] [fontfix] font ui 'SourceHanSerifSC-SemiBold.otf' size=15 primary=game:SourceHanSerifSC-SemiBold.otf glyphs=2821 pages=1 pageSize=2048 fallback=3 timeMs=237
+[03:07:09.735] [INFO] [mod:sheep.fontfix] [fontfix] font ui 'SourceHanSerifSC-SemiBold.otf' size=18 primary=game:SourceHanSerifSC-SemiBold.otf glyphs=2821 pages=1 pageSize=2048 fallback=3 timeMs=255
+[03:07:09.982] [INFO] [mod:sheep.fontfix] [fontfix] font border '方正粗楷简体.ttf' size=128 primary=game:方正粗楷简体.ttf glyphs=133 pages=1 pageSize=2048 fallback=0 timeMs=36
+[03:07:24.044] [INFO] Game dispose: loader shutting down

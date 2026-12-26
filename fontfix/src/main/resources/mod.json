@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "sheep.fontfix",
+  "name": "中文字体/字库修复 (Sheep FontFix)",
+  "version": "0.1.0",
+  "loaderApi": "^0.9.0",
+  "game": [
+    "aoh3-win32-20241021",
+    "aoh3-win32-20241025",
+    "aoh3-win32-20261219"
+  ],
+  "entrypoints": {
+    "main": "sheep.fontfix.FontFixMod"
+  },
+  "mixins": [
+    "sheep.fontfix.mixins.json",
+    "sheep.fontfix.encoding.mixins.json"
+  ]
+}

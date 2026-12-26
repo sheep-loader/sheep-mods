@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>sheep.fontfix</groupId>
+  <artifactId>sheep-fontfix</artifactId>
+  <version>0.1.0</version>
+  <packaging>jar</packaging>
+  <name>Sheep FontFix</name>
+  <description>Independent Chinese font/charset fix mod for Age of History 3 on sheep-loader.</description>
+
+  <properties>
+    <maven.compiler.source>8</maven.compiler.source>
+    <maven.compiler.target>8</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <gdx.version>1.10.0</gdx.version>
+    <junit.version>5.10.2</junit.version>
+    <!-- Paths are relative to this project (sheep-mods/fontfix). Override on the command line if needed. -->
+    <sheep.agent.jar>${project.basedir}/../../sheep-mod/.sheep/loader/sheep-agent.jar</sheep.agent.jar>
+    <sheep.mixin.jar>${project.basedir}/../../sheep-mod/.sheep/lib/sponge-mixin-0.15.5.jar</sheep.mixin.jar>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>sheep.mod</groupId>
+      <artifactId>sheep-loader-agent</artifactId>
+      <version>0.9.0</version>
+      <scope>system</scope>
+      <systemPath>${sheep.agent.jar}</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>net.fabricmc</groupId>
+      <artifactId>sponge-mixin</artifactId>
+      <version>0.15.5</version>
+      <scope>system</scope>
+      <systemPath>${sheep.mixin.jar}</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.badlogicgames.gdx</groupId>
+      <artifactId>gdx</artifactId>
+      <version>${gdx.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.badlogicgames.gdx</groupId>
+      <artifactId>gdx-freetype</artifactId>
+      <version>${gdx.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.ow2.asm</groupId>
+      <artifactId>asm</artifactId>
+      <version>9.6</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>sheep-fontfix-${project.version}</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <release>8</release>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.2</version>
+        <configuration>
+          <trimStackTrace>false</trimStackTrace>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.2</version>
+        <configuration>
+          <archive>
+            <manifest>
+              <mainClass>sheep.fontfix.tools.FontScan</mainClass>
+            </manifest>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

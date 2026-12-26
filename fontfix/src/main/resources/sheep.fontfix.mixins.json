@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "sheep.fontfix.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "RendererMixin",
+    "CivilizationMixin",
+    "AA_GameInputMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

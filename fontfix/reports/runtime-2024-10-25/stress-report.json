@@ -1,0 +1,120 @@
+{
+  "description": "Vanilla libGDX 1.10 eager/incremental FreeType atlas reproduction vs Sheep FontFix composite font",
+  "tests": [
+    {
+      "scenario": "vanilla-eager-1024-size20",
+      "characters": 500,
+      "size": 20,
+      "borderWidth": 0.0,
+      "timeMs": 45,
+      "pages": 1,
+      "pageSize": 1024,
+      "atlasMiB": 4,
+      "missingGlyphs": 0,
+      "result": "ok"
+    },
+    {
+      "scenario": "vanilla-eager-1024-size20",
+      "characters": 2000,
+      "size": 20,
+      "borderWidth": 0.0,
+      "timeMs": 182,
+      "pages": 1,
+      "pageSize": 1024,
+      "atlasMiB": 4,
+      "missingGlyphs": 0,
+      "result": "ok"
+    },
+    {
+      "scenario": "vanilla-eager-1024-size20",
+      "characters": 5000,
+      "size": 20,
+      "borderWidth": 0.0,
+      "timeMs": 507,
+      "pages": 3,
+      "pageSize": 1024,
+      "atlasMiB": 12,
+      "missingGlyphs": 0,
+      "result": "ok"
+    },
+    {
+      "scenario": "vanilla-eager-1024-size20",
+      "characters": 9000,
+      "size": 20,
+      "borderWidth": 0.0,
+      "timeMs": 916,
+      "pages": 4,
+      "pageSize": 1024,
+      "atlasMiB": 16,
+      "missingGlyphs": 0,
+      "result": "ok"
+    },
+    {
+      "scenario": "vanilla-eager-1024-size20",
+      "characters": 20000,
+      "size": 20,
+      "borderWidth": 0.0,
+      "timeMs": 2252,
+      "pages": 9,
+      "pageSize": 1024,
+      "atlasMiB": 36,
+      "missingGlyphs": 0,
+      "result": "ok"
+    },
+    {
+      "scenario": "vanilla-eager-1024-size128-border2",
+      "characters": 200,
+      "size": 128,
+      "borderWidth": 2.0,
+      "timeMs": 262,
+      "pages": 3,
+      "pageSize": 1024,
+      "atlasMiB": 12,
+      "missingGlyphs": 0,
+      "result": "ok"
+    },
+    {
+      "scenario": "vanilla-eager-1024-size128-border2",
+      "characters": 600,
+      "size": 128,
+      "borderWidth": 2.0,
+      "timeMs": 610,
+      "pages": 10,
+      "pageSize": 1024,
+      "atlasMiB": 40,
+      "missingGlyphs": 0,
+      "result": "ok"
+    },
+    {
+      "scenario": "vanilla-eager-1024-size128-border2",
+      "characters": 1200,
+      "size": 128,
+      "borderWidth": 2.0,
+      "timeMs": 1168,
+      "pages": 19,
+      "pageSize": 1024,
+      "atlasMiB": 76,
+      "missingGlyphs": 0,
+      "result": "ok"
+    },
+    {
+      "scenario": "vanilla-incremental-size40-cache-created-before-new-page",
+      "initialPages": 1,
+      "pagesAfterLazyGlyphs": 2,
+      "targetGlyphPage": 1,
+      "result": "reached",
+      "cacheAfterNewPage": "ok",
+      "timeMs": 178
+    },
+    {
+      "scenario": "sheep-fontfix-composite-lazy-after-cache-created",
+      "newGlyphsRequested": 2000,
+      "pagesBefore": 1,
+      "pagesAfter": 1,
+      "pageCapacityReserved": 256,
+      "cacheAfterNewPages": "ok",
+      "timeMs": 180,
+      "result": "ok"
+    }
+  ]
+}

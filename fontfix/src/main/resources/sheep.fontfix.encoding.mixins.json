@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "sheep.fontfix.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "FileHandleEncodingMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "missingCount": 0,
+  "missing": [],
+  "fallbackHits": {
+    "game:Roboto-Bold.ttf": 46,
+    "bundled:NotoSerifSC-Bold.otf": 36,
+    "game:EBGaramond-ExtraBold.ttf": 19
+  },
+  "fonts": [
+    {
+      "role": "ui",
+      "requested": "SourceHanSerifSC-SemiBold.otf",
+      "primary": "game:SourceHanSerifSC-SemiBold.otf",
+      "size": 6,
+      "prewarmChars": 2917,
+      "glyphs": 2821,
+      "lazyGlyphs": 3,
+      "fallbackGlyphs": 3,
+      "pages": 1,
+      "pageSize": 1024,
+      "fixedWidth": false,
+      "timeMs": 2140
+    },
+    {
+      "role": "ui",
+      "requested": "SourceHanSerifSC-SemiBold.otf",
+      "primary": "game:SourceHanSerifSC-SemiBold.otf",
+      "size": 18,
+      "prewarmChars": 2917,
+      "glyphs": 2821,
+      "lazyGlyphs": 3,
+      "fallbackGlyphs": 3,
+      "pages": 1,
+      "pageSize": 2048,
+      "fixedWidth": false,
+      "timeMs": 284
+    },
+    {
+      "role": "ui",
+      "requested": "SourceHanSerifSC-SemiBold.otf",
+      "primary": "game:SourceHanSerifSC-SemiBold.otf",
+      "size": 18,
+      "prewarmChars": 2917,
+      "glyphs": 2821,
+      "lazyGlyphs": 3,
+      "fallbackGlyphs": 3,
+      "pages": 1,
+      "pageSize": 2048,
+      "fixedWidth": false,
+      "timeMs": 254
+    },
+    {
+      "role": "ui",
+      "requested": "SourceHanSerifSC-SemiBold.otf",
+      "primary": "game:SourceHanSerifSC-SemiBold.otf",
+      "size": 18,
+      "prewarmChars": 2917,
+      "glyphs": 2821,
+      "lazyGlyphs": 3,
+      "fallbackGlyphs": 3,
+      "pages": 1,
+      "pageSize": 2048,
+      "fixedWidth": false,
+      "timeMs": 261
+    },
+    {
+      "role": "ui",
+      "requested": "SourceHanSerifSC-SemiBold.otf",
+      "primary": "game:SourceHanSerifSC-SemiBold.otf",
+      "size": 17,
+      "prewarmChars": 2917,
+      "glyphs": 2821,
+      "lazyGlyphs": 3,
+      "fallbackGlyphs": 3,
+      "pages": 1,
+      "pageSize": 2048,
+      "fixedWidth": false,
+      "timeMs": 255
+    },
+    {
+      "role": "army",
+      "requested": "SourceHanSerifSC-SemiBold.otf",
+      "primary": "game:SourceHanSerifSC-SemiBold.otf",
+      "size": 17,
+      "prewarmChars": 2917,
+      "glyphs": 2821,
+      "lazyGlyphs": 3,
+      "fallbackGlyphs": 3,
+      "pages": 1,
+      "pageSize": 2048,
+      "fixedWidth": false,
+      "timeMs": 263
+    },
+    {
+      "role": "ui",
+      "requested": "SourceHanSerifSC-SemiBold.otf",
+      "primary": "game:SourceHanSerifSC-SemiBold.otf",
+      "size": 15,
+      "prewarmChars": 2917,
+      "glyphs": 2821,
+      "lazyGlyphs": 3,
+      "fallbackGlyphs": 3,
+      "pages": 1,
+      "pageSize": 2048,
+      "fixedWidth": false,
+      "timeMs": 237
+    },
+    {
+      "role": "ui",
+      "requested": "SourceHanSerifSC-SemiBold.otf",
+      "primary": "game:SourceHanSerifSC-SemiBold.otf",
+      "size": 18,
+      "prewarmChars": 2917,
+      "glyphs": 2821,
+      "lazyGlyphs": 3,
+      "fallbackGlyphs": 3,
+      "pages": 1,
+      "pageSize": 2048,
+      "fixedWidth": false,
+      "timeMs": 255
+    },
+    {
+      "role": "border",
+      "requested": "方正粗楷简体.ttf",
+      "primary": "game:方正粗楷简体.ttf",
+      "size": 128,
+      "prewarmChars": 132,
+      "glyphs": 133,
+      "lazyGlyphs": 1,
+      "fallbackGlyphs": 0,
+      "pages": 1,
+      "pageSize": 2048,
+      "fixedWidth": true,
+      "fixedAdvance": 128,
+      "timeMs": 36
+    }
+  ],
+  "scan": {
+    "languageTag": "cn_sp",
+    "filesRead": 7,
+    "missingFiles": 2,
+    "bytes": 715599,
+    "uniqueChars": 2821,
+    "duplicateKeys": 418,
+    "continuations": 6,
+    "encodings": {
+      "UTF-8": 7
+    },
+    "files": [
+      "game/languages/Bundle.properties",
+      "game/languages/Bundle_cn_sp.properties",
+      "game/languages/Bundle_cn_tr.properties",
+      "game/languages/civilizations/Bundle.properties",
+      "game/languages/civilizations/Bundle_cn_sp.properties",
+      "game/languages/civilizations/Bundle_cn_tr.properties",
+      "game/languages/loading/Bundle.properties",
+      "game/languages/loading/Bundle_cn_sp.properties",
+      "game/languages/loading/Bundle_cn_tr.properties"
+    ],
+    "message": "language=cn_sp, files=7, uniqueChars=2821, duplicateKeys=418, continuations=6, encodings={UTF-8=7}"
+  },
+  "uptimeMs": 27688
+}
