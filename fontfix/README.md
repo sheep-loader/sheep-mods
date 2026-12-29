@@ -220,9 +220,9 @@ bash ../scripts/package.sh
 | `PropertiesScannerTest` | 2 | LF/CRLF/BOM、重复 key、libGDX 续行、`#`/`!` 注释、`:` 分隔符 |
 | `FontCoverageTest` | 5 | 内置字体覆盖 CJK Unified + Ext A、汉化包边界字符、GB2312 矩阵抽样、拉丁扩展需回退、cmap 条目数 |
 | `PasteSupportTest` | 4 | 中文粘贴与空白规范化、代理对丢弃、128 字符上限、纯控制字符输入 |
-| `GameContractTest` | 1 | 对存在的游戏构建（2024-10-25 `aoh3.exe`、2026-12-19 `game.jar`）做离线字节码契约校验；如存在 2024-10-21 可通过环境变量 `SHEEP_AOH3_20241021` 指定 |
+| `GameContractTest` | 1 | 对存在的游戏构建（2024-10-25 `aoh3.exe`、2026-12-19 `game.jar`）做离线字节码契约校验；路径可用 `SHEEP_AOH3_20241025`、`SHEEP_AOH3_20261219`、`SHEEP_AOH3_20241021` 覆盖 |
 
-`GameContractTest` 只读取 jar 的 `.class` 字节码（ASM `ClassReader`），不加载、不启动游戏。至少需要本地存在 2 个上述构建才能通过；本地无 2024-10-21 二进制时会在输出中列为 `not available`。
+`GameContractTest` 只读取 jar 的 `.class` 字节码（ASM `ClassReader`），不加载、不启动游戏。默认检查 `aoh3.exe` / `game.jar` 及 `~/aoh3-system/` 下的常见路径；可用上述环境变量显式指定。无本地游戏构建的环境（例如 CI）会自动标记 skipped；本地无 2024-10-21 二进制时会在输出中列为 `not available`。
 
 ### 打包产物
 

@@ -21,6 +21,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /**
  * Offline bytecode contract test: every class/field/method targeted by our
@@ -47,16 +48,31 @@ class GameContractTest {
         final Set<String> methods = new HashSet<String>();
     }
 
+    private static void addCandidate(List<Path> candidates, String env, Path... fallbacks) {
+        if (env != null && !env.trim().isEmpty()) {
+            candidates.add(Paths.get(env.trim()));
+            return;
+        }
+        for (Path fallback : fallbacks) {
+            candidates.add(fallback);
+        }
+    }
+
     @Test
     void targetsExistInLocallyAvailableGameBuilds() throws Exception {
+        Path home = Paths.get(System.getProperty("user.home", "."));
         List<Path> candidates = new ArrayList<Path>();
-        candidates.add(Paths.get("/home/sheep_mc/aoh3-system/aoh3.exe"));            // 2024-10-25 build
-        candidates.add(Paths.get("/home/sheep_mc/aoh3-system/Age_of_History_3_steam/game.jar")); // 2026-12-19 Steam build
-        String extra = System.getenv("SHEEP_AOH3_20241021");
-        if (extra != null && !extra.trim().isEmpty()) {
-            candidates.add(Paths.get(extra.trim())); // optional 2024-10-21 build when available
-        }
-        candidates.add(Paths.get("/home/sheep_mc/CWR历史时代3/aoh3.exe"));           // optional 2024-10-21 path if present
+        // 2024-10-25 build (aoh3.exe)
+        addCandidate(candidates, System.getenv("SHEEP_AOH3_20241025"),
+                Paths.get("aoh3.exe"),
+                home.resolve("aoh3-system").resolve("aoh3.exe"));
+        // 2026-12-19 Steam build (game.jar)
+        addCandidate(candidates, System.getenv("SHEEP_AOH3_20261219"),
+                Paths.get("game.jar"),
+                home.resolve("aoh3-system").resolve("Age_of_History_3_steam").resolve("game.jar"));
+        // optional 2024-10-21 build when available
+        addCandidate(candidates, System.getenv("SHEEP_AOH3_20241021"),
+                home.resolve("CWR历史时代3").resolve("aoh3.exe"));
         int tested = 0;
         List<String> skip = new ArrayList<String>();
         for (Path build : candidates) {
@@ -68,7 +84,8 @@ class GameContractTest {
             tested++;
         }
         System.out.println("[GameContractTest] verified builds=" + tested + ", not available=" + skip);
-        assertTrue(tested >= 2, "expected at least the 2024-10-25 and 2026-12-19 builds");
+        assumeTrue(tested >= 2, "Skipping game contract test: provide SHEEP_AOH3_20241025 and "
+                + "SHEEP_AOH3_20261219 (or place aoh3.exe / game.jar in the working directory); not available=" + skip);
     }
 
     private void verify(Path build) throws Exception {
