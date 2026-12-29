@@ -1,0 +1,62 @@
+name: Bug report
+description: 报告安装、加载或使用中的问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先确认使用的是 [GitHub Releases](https://github.com/sheep-loader/sheep-mods/releases) 中的最新资产，
+        并搜索现有 Issue。安全漏洞请按 [SECURITY.md](https://github.com/sheep-loader/sheep-mods/blob/main/SECURITY.md) 私下报告，不要公开提交。
+  - type: dropdown
+    id: component
+    attributes:
+      label: 受影响组件
+      options:
+        - FontFix (sheep.fontfix)
+        - 玄星汉化 (xuanxing.zh_cn)
+        - 8218 彩蛋 Mod (easter.8218)
+        - 构建 / 打包 / 发布脚本
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: 版本信息
+      description: Mod 版本、sheep-loader 版本与游戏构建（如 2024-10-25 / 2026-12-19）
+      placeholder: "sheep-fontfix 0.1.0 / loader 0.9.3 / 2026-12-19"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么？期望的结果是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 将 ... 放入 sheep-mod/
+        2. 启动 ...
+        3. 看到 ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志
+      description: 粘贴 `sheep-mod/.sheep/logs/latest.log` 中相关片段；请先移除个人信息与路径。
+      render: text
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 检查清单
+      options:
+        - label: 我已尝试最新 Release，并搜索过现有 Issue
+          required: true
+        - label: 我没有在 Issue 中附加游戏文件、版权资源或私钥
+          required: true

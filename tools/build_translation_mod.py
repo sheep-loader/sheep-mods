@@ -23,7 +23,7 @@ from pathlib import Path
 DEFAULT_SOURCE = Path("/home/sheep_mc/Downloads/中文汉化补全v2.34（玄星汉化）Simplified_Chinese_Translation.zip")
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUT = ROOT / "sheep-mods" / "zh-cn-xuanxing-v2.34"
-DEFAULT_DIST = ROOT / "sheep-mods" / "dist" / "xuanxing.zh_cn-2.34.0.zip"
+DEFAULT_DIST = ROOT / "sheep-mods" / "release" / "xuanxing.zh_cn-2.34.0.zip"
 
 MOD_ID = "xuanxing.zh_cn"
 MOD_NAME = "中文汉化补全 v2.34（玄星汉化）"

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 下载发布文件 / Releases
+    url: https://github.com/sheep-loader/sheep-mods/releases
+    about: 下载 FontFix、汉化包与 8218 Mod 及校验文件
+  - name: 使用与构建文档
+    url: https://github.com/sheep-loader/sheep-mods#readme
+    about: 安装、构建、合规与已知限制

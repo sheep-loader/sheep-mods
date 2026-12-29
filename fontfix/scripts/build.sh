@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Build Sheep FontFix, run unit tests, write dist jar + sha256 and optionally install into ../../sheep-mod.
+# Build Sheep FontFix, run unit tests, write release jar + sha256 and optionally install into ../../sheep-mod.
 set -euo pipefail
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 ROOT="$(cd -- "$HERE/../.." && pwd)"
 VERSION="0.1.0"
 JAR="$HERE/target/sheep-fontfix-$VERSION.jar"
-DIST="$HERE/../dist"
+RELEASE_DIR="$(cd -- "$HERE/.." && pwd)/release"
 INSTALL=0
 SKIP_TESTS=0
 for arg in "$@"; do
@@ -25,11 +25,11 @@ else
   mvn -q clean package $MVN_EXTRA
 fi
 
-mkdir -p "$DIST"
-cp "$JAR" "$DIST/sheep-fontfix-$VERSION.jar"
-( cd "$DIST" && sha256sum "sheep-fontfix-$VERSION.jar" > "sheep-fontfix-$VERSION.jar.sha256" )
-echo "Built $DIST/sheep-fontfix-$VERSION.jar"
-cat "$DIST/sheep-fontfix-$VERSION.jar.sha256"
+mkdir -p "$RELEASE_DIR"
+cp "$JAR" "$RELEASE_DIR/sheep-fontfix-$VERSION.jar"
+( cd "$RELEASE_DIR" && sha256sum "sheep-fontfix-$VERSION.jar" > "sheep-fontfix-$VERSION.jar.sha256" )
+echo "Built $RELEASE_DIR/sheep-fontfix-$VERSION.jar"
+cat "$RELEASE_DIR/sheep-fontfix-$VERSION.jar.sha256"
 
 if [[ "$INSTALL" == "1" ]]; then
   cp "$JAR" "$ROOT/sheep-mod/sheep-fontfix.jar"

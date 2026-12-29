@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Build the mod and create all distributable artifacts in sheep-mods/dist.
+# Build the mod and create all distributable artifacts in sheep-mods/release.
 # Usage: scripts/package.sh [--install] [--skip-tests]
 set -euo pipefail
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 ROOT="$(cd -- "$HERE/../.." && pwd)"
 VERSION="0.1.0"
-DIST="$(cd -- "$HERE/.." && pwd)/dist"
+RELEASE_DIR="$(cd -- "$HERE/.." && pwd)/release"
 
 "$HERE/scripts/build.sh" "$@"
 
-mkdir -p "$DIST"
-SRC_ZIP="$DIST/sheep-fontfix-$VERSION-src.zip"
+mkdir -p "$RELEASE_DIR"
+SRC_ZIP="$RELEASE_DIR/sheep-fontfix-$VERSION-src.zip"
 
 python3 - "$HERE" "$SRC_ZIP" "$VERSION" <<'PY'
 import os
@@ -33,18 +33,20 @@ with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslev
             count += 1
 print("source archive files:", count)
 PY
-( cd "$DIST" && sha256sum "sheep-fontfix-$VERSION-src.zip" > "sheep-fontfix-$VERSION-src.zip.sha256" )
+( cd "$RELEASE_DIR" && sha256sum "sheep-fontfix-$VERSION-src.zip" > "sheep-fontfix-$VERSION-src.zip.sha256" )
 
-# Patched loader 0.9.0 (OverlayEngine I18NBundle base-handle fix) for installing next to the translation mod.
+# Legacy patched loader 0.9.0: only copied when an existing local loader is present.
+# New installations should use sheep-loader 0.9.3+, which already contains the fix.
 AGENT="$ROOT/sheep-mod/.sheep/loader/sheep-agent.jar"
 if [[ -f "$AGENT" ]]; then
-  cp "$AGENT" "$DIST/sheep-agent-0.9.0-overlay-fix.jar"
-  ( cd "$DIST" && sha256sum "sheep-agent-0.9.0-overlay-fix.jar" > "sheep-agent-0.9.0-overlay-fix.jar.sha256" )
+  cp "$AGENT" "$RELEASE_DIR/sheep-agent-0.9.0-overlay-fix.jar"
+  ( cd "$RELEASE_DIR" && sha256sum "sheep-agent-0.9.0-overlay-fix.jar" > "sheep-agent-0.9.0-overlay-fix.jar.sha256" )
 fi
 
-echo "Dist artifacts in $DIST:"
-( cd "$DIST" && ls -lh sheep-fontfix-"$VERSION".jar sheep-fontfix-"$VERSION".jar.sha256 \
-    sheep-fontfix-"$VERSION"-src.zip sheep-fontfix-"$VERSION"-src.zip.sha256 \
-    sheep-agent-0.9.0-overlay-fix.jar sheep-agent-0.9.0-overlay-fix.jar.sha256 2>/dev/null )
-( cd "$DIST" && cat sheep-fontfix-"$VERSION".jar.sha256 sheep-fontfix-"$VERSION"-src.zip.sha256 \
-    sheep-agent-0.9.0-overlay-fix.jar.sha256 2>/dev/null )
+echo "Release artifacts in $RELEASE_DIR:"
+( cd "$RELEASE_DIR" && ls -lh sheep-fontfix-"$VERSION".jar sheep-fontfix-"$VERSION".jar.sha256 \
+    sheep-fontfix-"$VERSION"-src.zip sheep-fontfix-"$VERSION"-src.zip.sha256 )
+( cd "$RELEASE_DIR" && cat sheep-fontfix-"$VERSION".jar.sha256 sheep-fontfix-"$VERSION"-src.zip.sha256 )
+if [[ -f "$RELEASE_DIR/sheep-agent-0.9.0-overlay-fix.jar.sha256" ]]; then
+  cat "$RELEASE_DIR/sheep-agent-0.9.0-overlay-fix.jar.sha256"
+fi

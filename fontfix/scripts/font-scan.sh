@@ -2,7 +2,7 @@
 # Offline character-set / glyph-coverage scan. Run with --help for all options.
 set -euo pipefail
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-JAR="$HERE/../dist/sheep-fontfix-0.1.0.jar"
+JAR="$HERE/../release/sheep-fontfix-0.1.0.jar"
 if [[ ! -f "$JAR" ]]; then
   JAR="$HERE/target/sheep-fontfix-0.1.0.jar"
 fi

@@ -1,37 +1,43 @@
 # sheep-mods — 基于 sheep-loader 的 Age of History 3 mod 与工具
 
-本目录包含两个可独立安装的 sheep-loader mod、转换/构建脚本、离线字体扫描工具与发布产物：
+[![CI](https://github.com/sheep-loader/sheep-mods/actions/workflows/ci.yml/badge.svg)](https://github.com/sheep-loader/sheep-mods/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/sheep-loader/sheep-mods)](https://github.com/sheep-loader/sheep-mods/releases/latest)
+
+本仓库包含三个可独立安装的 sheep-loader mod、转换/构建脚本与离线字体扫描工具。**发布产物统一通过 [GitHub Releases](https://github.com/sheep-loader/sheep-mods/releases/latest) 分发，不再提交到 git 仓库**；本地 `release/` 目录仅用于开发和校验，已被 `.gitignore` 忽略。
 
 | 目录 / 文件 | 说明 |
 |---|---|
 | `zh-cn-xuanxing-v2.34/` | 玄星汉化 v2.34 转换的数据 mod（`xuanxing.zh_cn` 2.34.0）：912 个 `game/` 覆盖文件（按原字节复制）+ 3 个 `lang/` 合并通道语言文件 + `.meta/` 原包元数据与 `NOTICE.md` |
 | `8218/` | 8218 彩蛋触发数据 mod（`easter.8218` 1.0.0，仅 `mod.json`；需要 loader 0.9.2） |
 | `fontfix/` | 独立实现的中文字体/字库修复 mod（`sheep.fontfix` 0.1.0）：源码、测试、构建脚本、文档与扫描报告；详见 [`fontfix/README.md`](fontfix/README.md) 与 [`fontfix/ACCEPTANCE.md`](fontfix/ACCEPTANCE.md) |
-| `tools/build_translation_mod.py` | 从原始汉化 zip 重新生成汉化 mod 目录与 dist zip 的脚本（原包只读，不修改内容） |
-| `dist/` | 发布产物与 `.sha256` 校验文件 |
+| `tools/build_translation_mod.py` | 从原始汉化 zip 重新生成汉化 mod 目录与发布 zip 的脚本（原包只读，不修改内容） |
+| `scripts/package.sh` | 本地一键构建全部可复现发布产物到 `release/` 并校验 `.sha256` |
+| `release/` | 本地打包输出目录（已忽略，不提交）；正式资产在 GitHub Releases |
 
-## 发布产物（`dist/`）
+## 发布产物（GitHub Releases）
 
-| 文件 | SHA-256 | 说明 |
-|---|---|---|
-| `8218.jar` | `88fe1a4cbad8f57b1e020a8e935fc94b770860a8b84a484d644ff1a0ad2ee9ca` | 8218 彩蛋触发 Mod（`name=8218` + `rainfall=true`；需要 loader 0.9.2） |
-| `sheep-fontfix-0.1.0.jar` | `1c4a5ebdb86949c5cbee789208ccf04bba37e7c74568ab64fd5409e43bffe843` | FontFix mod jar（同时是 `FontScan` 可执行 jar；含输入链保活修复） |
-| `sheep-fontfix-0.1.0-src.zip` | `1922005717299ff54e645d85736c235a0e81b2d47925f0b4b8886cbf164f7541` | FontFix 源码/测试/脚本/文档/报告/字体归档（不含 `target/`） |
-| `sheep-agent-0.9.0-overlay-fix.jar` | `605c4081aabfb7963de918c3f9e9aac01680903cbd444e4b75cfbde1ae5a7077` | 含 `OverlayEngine.affects` 修复的 loader 0.9.0 agent jar（与 `sheep-mod/.sheep/loader/sheep-agent.jar` 相同） |
-| `xuanxing.zh_cn-2.34.0.zip` | `1e2ff2849ca34858210ce14c2a9aaac1469738d87473ef97c6ba1ddd5538b2f7` | 汉化数据 mod 发布 zip |
+下载地址：[最新 Release](https://github.com/sheep-loader/sheep-mods/releases/latest)（当前初始版本：[v2026.12.27](https://github.com/sheep-loader/sheep-mods/releases/tag/v2026.12.27)）。
 
-每个产物旁边都有同名 `.sha256` 文件（`sha256sum -c <file>.sha256` 可在 `dist/` 内校验）。
+| 文件 | 说明 |
+|---|---|
+| `8218.jar` | 8218 彩蛋触发 Mod（`name=8218` + `rainfall=true`；需要 loader 0.9.2） |
+| `sheep-fontfix-0.1.0.jar` | FontFix mod jar（同时是 `FontScan` 可执行 jar；含输入链保活修复） |
+| `sheep-fontfix-0.1.0-src.zip` | FontFix 源码/测试/脚本/文档/报告/字体归档（不含 `target/`） |
+| `sheep-agent-0.9.0-overlay-fix.jar` | 历史兼容资产：含 `OverlayEngine.affects` 修复的 loader 0.9.0 agent jar；新环境请直接使用 loader 0.9.3+，无需单独更新 |
+| `xuanxing.zh_cn-2.34.0.zip` | 汉化数据 mod 发布 zip |
+
+每个产物旁边都有同名 `.sha256` 文件；下载后可在同一目录执行 `sha256sum -c <file>.sha256` 校验。
 
 ## 安装到 sheep-mod
 
-以游戏根目录（含 `aoh3.exe` 或 Steam `game.jar`、`jre/`、`sheep-mod/`）为当前目录：
+先从 Releases 下载所需资产与 `.sha256` 到任意目录（下文用 `downloads/` 表示）。以游戏根目录（含 `aoh3.exe` 或 Steam `game.jar`、`jre/`、`sheep-mod/`）为当前目录：
 
 ```bash
 # 1. FontFix 字体修复（必需，推荐）
-java -jar sheep-mod/.sheep/bin/sheep-cli.jar install-mod sheep-mods/dist/sheep-fontfix-0.1.0.jar --game-dir .
+java -jar sheep-mod/.sheep/bin/sheep-cli.jar install-mod downloads/sheep-fontfix-0.1.0.jar --game-dir .
 
 # 2. 汉化包（与 FontFix 配合使用）
-java -jar sheep-mod/.sheep/bin/sheep-cli.jar install-mod sheep-mods/dist/xuanxing.zh_cn-2.34.0.zip --game-dir .
+java -jar sheep-mod/.sheep/bin/sheep-cli.jar install-mod downloads/xuanxing.zh_cn-2.34.0.zip --game-dir .
 
 # 3. 校验
 java -jar sheep-mod/.sheep/bin/sheep-cli.jar check-mod sheep-mod/sheep-fontfix.jar --game-dir .
@@ -41,7 +47,7 @@ bash sheep-mod/.sheep/bin/sheep-doctor.sh
 
 加载顺序应为：`sheep.api@0.9.0 [init] -> sheep.fontfix@0.1.0 [init] -> xuanxing.zh_cn@2.34.0 [data]`。FontFix 的 `Renderer` 钩子读取当前语言/汉化 mod 选择的字体作为主字体，因此两者叠加使用，而不是互相覆盖。
 
-> **需要带覆盖修复的 loader**：汉化包的 `lang/` 合并通道依赖 `OverlayEngine.affects()` 对无扩展名 I18NBundle 基础句柄的修复。本仓库已把修复后的 loader 部署到 `sheep-mod/.sheep/loader/sheep-agent.jar`（SHA-256 `605c4081…`）；其他游戏目录请使用 `dist/sheep-agent-0.9.0-overlay-fix.jar` 或从 `sheep-loader/` 重新构建：
+> **需要带覆盖修复的 loader**：汉化包的 `lang/` 合并通道依赖 `OverlayEngine.affects()` 对无扩展名 I18NBundle 基础句柄的修复。请使用 loader 0.9.3+；仍停留在 loader 0.9.0 的旧环境可从 [v2026.12.27 Release](https://github.com/sheep-loader/sheep-mods/releases/tag/v2026.12.27) 获取历史兼容资产 `sheep-agent-0.9.0-overlay-fix.jar`，或从 `sheep-loader/` 重新构建：
 > ```bash
 > cd sheep-loader && mvn -q -pl sheep-loader -am -DskipTests package   # -> sheep-loader/sheep-loader/target/sheep-agent.jar
 > ```
@@ -55,7 +61,7 @@ bash sheep-mod/.sheep/bin/sheep-doctor.sh
 python3 sheep-mods/tools/build_translation_mod.py \
   --source "/path/to/中文汉化补全v2.34（玄星汉化）Simplified_Chinese_Translation.zip" \
   --out sheep-mods/zh-cn-xuanxing-v2.34 \
-  --zip sheep-mods/dist/xuanxing.zh_cn-2.34.0.zip
+  --zip sheep-mods/release/xuanxing.zh_cn-2.34.0.zip
 ```
 
 脚本行为：
@@ -71,10 +77,19 @@ python3 sheep-mods/tools/build_translation_mod.py \
 ```bash
 cd sheep-mods/fontfix
 mvn test                         # 16 个单元/契约测试
-bash scripts/build.sh --install  # clean + 测试 + 构建 + 复制到 dist/ 与 sheep-mod/sheep-fontfix.jar
-bash scripts/package.sh --install  # 额外生成源码 zip 与 loader 修复 jar（均在 dist/）
-bash scripts/font-scan.sh --help # 离线字符集/字体覆盖扫描 CLI
+bash scripts/build.sh --install  # clean + 测试 + 构建 + 复制到 release/ 与 sheep-mod/sheep-fontfix.jar
+bash scripts/package.sh --install  # 额外生成源码 zip（均在 release/；本地存在旧 loader 时附带历史兼容 jar）
+
+cd sheep-mods
+bash scripts/package.sh          # 构建 FontFix、汉化 zip、8218 jar 到 release/ 并校验 .sha256
+bash fontfix/scripts/font-scan.sh --help # 离线字符集/字体覆盖扫描 CLI
 ```
+
+### 发布
+
+推送 `v*` tag（例如 `v2026.12.27`）或手动触发 `.github/workflows/release.yml` 会运行测试、重建可复现资产并上传到 GitHub Release；本地 `release/` 不会进入 git。每个 tag 对应一个不可变发布版本，资产旁的 `.sha256` 由 CI 一并生成并上传。
+
+仓库规范文件：贡献说明见 [`CONTRIBUTING.md`](CONTRIBUTING.md)，安全问题见 [`SECURITY.md`](SECURITY.md)，支持渠道见 [`SUPPORT.md`](SUPPORT.md)，行为准则见 [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)。
 
 FontFix 的完整功能、配置、兼容性、已知限制与故障排查见 [`fontfix/README.md`](fontfix/README.md)；第三方 OFL 字体声明见 [`fontfix/THIRD-PARTY-NOTICES.md`](fontfix/THIRD-PARTY-NOTICES.md)。
 

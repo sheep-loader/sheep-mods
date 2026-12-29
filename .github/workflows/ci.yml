@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test and package mods (JDK 17)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: fontfix/pom.xml
+
+      - name: Test FontFix
+        run: mvn -B -f fontfix/pom.xml clean test
+
+      - name: Validate Python tooling and mod manifests
+        run: |
+          python3 -m py_compile tools/build_translation_mod.py tools/package_release.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for path in (
+              "8218/mod.json",
+              "zh-cn-xuanxing-v2.34/mod.json",
+              "fontfix/src/main/resources/mod.json",
+          ):
+              data = json.loads(Path(path).read_text(encoding="utf-8"))
+              for key in ("id", "version"):
+                  if not data.get(key):
+                      raise SystemExit(f"{path}: missing {key}")
+          print("mod manifests OK")
+          PY
+
+      - name: Build reproducible release assets
+        run: bash scripts/package.sh --skip-tests
+
+      - name: Verify checksums and release contents
+        run: |
+          (cd release && sha256sum -c *.sha256)
+          unzip -p release/8218.jar mod.json | python3 -m json.tool >/dev/null
+          unzip -l release/sheep-fontfix-0.1.0.jar | grep -q 'sheep/fontfix/FontFixMod.class'
+          unzip -l release/xuanxing.zh_cn-2.34.0.zip | grep -q 'zh-cn-xuanxing-v2.34/mod.json'
+          ls -lh release
+
+      - name: Upload release assets
+        uses: actions/upload-artifact@v5
+        with:
+          name: sheep-mods-release-assets
+          path: |
+            release/*.jar
+            release/*.jar.sha256
+            release/*.zip
+            release/*.zip.sha256
+          if-no-files-found: error

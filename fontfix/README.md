@@ -27,19 +27,19 @@
 
 ## 2. 安装与卸载
 
-发布产物位于 `sheep-mods/dist/sheep-fontfix-0.1.0.jar`（及 `.sha256`）。
+发布产物通过 [GitHub Releases](https://github.com/sheep-loader/sheep-mods/releases/latest) 分发（`sheep-fontfix-0.1.0.jar` 及 `.sha256`）；本地打包输出位于 `sheep-mods/release/`（不提交到 git）。
 
 ### 安装到 sheep-mod
 
-任选其一（在游戏根目录执行，路径按实际调整）：
+先从 Releases 下载 `sheep-fontfix-0.1.0.jar`（及 `.sha256`）到任意目录（下文用 `downloads/` 表示）。任选其一（在游戏根目录执行，路径按实际调整）：
 
 ```bash
 # 方式 A：用 sheep 安装器（推荐）
 java -jar sheep-mod/.sheep/bin/sheep-cli.jar install-mod \
-  sheep-mods/dist/sheep-fontfix-0.1.0.jar --game-dir /path/to/aoh3
+  downloads/sheep-fontfix-0.1.0.jar --game-dir /path/to/aoh3
 
 # 方式 B：直接复制（文件名为 sheep-fontfix.jar 或任意 .jar）
-cp sheep-mods/dist/sheep-fontfix-0.1.0.jar sheep-mod/sheep-fontfix.jar
+cp downloads/sheep-fontfix-0.1.0.jar sheep-mod/sheep-fontfix.jar
 ```
 
 校验：
@@ -58,7 +58,7 @@ bash sheep-mod/.sheep/bin/sheep-doctor.sh
 
 - 部署中的 loader：`sheep-mod/.sheep/loader/sheep-agent.jar`，SHA-256 `605c4081aabfb7963de918c3f9e9aac01680903cbd444e4b75cfbde1ae5a7077`；
 - 补丁源码：`sheep-loader/sheep-core/src/main/java/sheep/loader/fs/OverlayEngine.java`（扩展名缺失的基础路径若存在 `rel + "."` 或 `rel + "_"` 的覆盖目标，则包装该句柄）；
-- 发布 dist：`sheep-mods/dist/sheep-agent-0.9.0-overlay-fix.jar`（同一 jar 的副本，供其他游戏目录更新 loader 使用）。
+- 历史兼容资产：`sheep-agent-0.9.0-overlay-fix.jar`（已随 [v2026.12.27 Release](https://github.com/sheep-loader/sheep-mods/releases/tag/v2026.12.27) 发布；新环境请直接使用 loader 0.9.3+，已包含该修复）。
 
 推荐加载顺序（loader 自动按依赖排序）：
 
@@ -146,7 +146,7 @@ verbose=true
 `sheep-fontfix-0.1.0.jar` 同时是可执行 jar（`Main-Class: sheep.fontfix.tools.FontScan`）：
 
 ```bash
-java -jar sheep-mods/dist/sheep-fontfix-0.1.0.jar scan \
+java -jar downloads/sheep-fontfix-0.1.0.jar scan \
   --game-dir /path/to/aoh3 \
   --extra "/path/to/translation.zip" \
   --lang cn_sp,cn_tr --include-map \
@@ -196,7 +196,7 @@ cd sheep-mods/fontfix
 # 编译 + 运行全部单元测试（16 个测试）
 mvn test
 
-# 完整构建（clean + 测试 + jar），并复制 jar/.sha256 到 sheep-mods/dist/
+# 完整构建（clean + 测试 + jar），并复制 jar/.sha256 到 sheep-mods/release/
 bash scripts/build.sh
 
 # 同时安装到 ../../sheep-mod/sheep-fontfix.jar
@@ -207,6 +207,9 @@ bash scripts/build.sh --skip-tests
 
 # 打包源码归档 + 校验和（包含 README / 测试 / 报告 / 脚本，不含 target）
 bash scripts/package.sh
+
+# 在 sheep-mods 根目录构建全部可复现发布产物（FontFix + 汉化 zip + 8218）
+bash ../scripts/package.sh
 ```
 
 单元测试（`src/test/java`，共 16 个）：
@@ -223,11 +226,11 @@ bash scripts/package.sh
 
 ### 打包产物
 
-`bash scripts/package.sh` 生成：
+`bash scripts/package.sh` 在 `sheep-mods/release/` 生成（该目录被 git 忽略，正式资产由 GitHub Releases 分发）：
 
-- `sheep-mods/dist/sheep-fontfix-0.1.0.jar` + `.sha256`（可执行 mod jar）
-- `sheep-mods/dist/sheep-fontfix-0.1.0-src.zip` + `.sha256`（源码/测试/脚本/文档/报告/字体，可独立重建）
-- `sheep-mods/dist/sheep-agent-0.9.0-overlay-fix.jar` + `.sha256`（含 `OverlayEngine.affects` 修复的 loader 0.9.0）
+- `sheep-fontfix-0.1.0.jar` + `.sha256`（可执行 mod jar）
+- `sheep-fontfix-0.1.0-src.zip` + `.sha256`（源码/测试/脚本/文档/报告/字体，可独立重建）
+- 本地检测到旧 loader 时附带 `sheep-agent-0.9.0-overlay-fix.jar` + `.sha256`（历史兼容资产）
 
 ---
 
@@ -267,8 +270,8 @@ sheep-mods/fontfix/
 ├── ACCEPTANCE.md               验收记录（含未完成项）
 ├── THIRD-PARTY-NOTICES.md      OFL 字体与第三方声明
 ├── scripts/
-│   ├── build.sh                构建 + 测试 + 复制 dist/sheep-fontfix-<ver>.jar + sha256（可选 --install）
-│   ├── package.sh              打包 dist（jar、源码 zip、loader 修复 jar 及 sha256）
+│   ├── build.sh                构建 + 测试 + 复制 release/sheep-fontfix-<ver>.jar + sha256（可选 --install）
+│   ├── package.sh              打包 release/（jar、源码 zip、历史兼容 jar（如存在）及 sha256）
 │   ├── font-scan.sh/.bat       FontScan 离线扫描包装脚本
 ├── src/main/resources/
 │   ├── mod.json                mod 清单（id sheep.fontfix，game 列表，entrypoint，mixins）
