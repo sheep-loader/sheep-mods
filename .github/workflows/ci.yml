@@ -23,8 +23,21 @@ jobs:
           cache: maven
           cache-dependency-path: fontfix/pom.xml
 
+      - name: Prepare build-time loader jars
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          deps="$RUNNER_TEMP/fontfix-deps"
+          mkdir -p "$deps"
+          gh release download v2026.12.27 --repo "$GITHUB_REPOSITORY" \
+            --pattern sheep-agent-0.9.0-overlay-fix.jar --dir "$deps"
+          curl -fsSL "https://maven.fabricmc.net/net/fabricmc/sponge-mixin/0.15.5+mixin.0.8.7/sponge-mixin-0.15.5+mixin.0.8.7.jar" \
+            -o "$deps/sponge-mixin.jar"
+          echo "SHEEP_AGENT_JAR=$deps/sheep-agent-0.9.0-overlay-fix.jar" >> "$GITHUB_ENV"
+          echo "SHEEP_MIXIN_JAR=$deps/sponge-mixin.jar" >> "$GITHUB_ENV"
+
       - name: Test FontFix
-        run: mvn -B -f fontfix/pom.xml clean test
+        run: mvn -B -f fontfix/pom.xml -Dsheep.agent.jar="$SHEEP_AGENT_JAR" -Dsheep.mixin.jar="$SHEEP_MIXIN_JAR" clean test
 
       - name: Validate Python tooling and mod manifests
         run: |
