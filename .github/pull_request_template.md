@@ -1,3 +1,7 @@
+[中文](pull_request_template.md) | [English](pull_request_template.en.md)
+
+# 拉取请求模板
+
 ## 变更说明
 
 <!-- 说明改了什么、为什么改。 -->
@@ -5,7 +9,7 @@
 ## 影响范围
 
 - [ ] FontFix
-- [ ] 汉化 Mod / 8218 Mod
+- [ ] 汉化模组 / 8218 模组
 - [ ] 构建、测试或发布流程
 - [ ] 文档
 

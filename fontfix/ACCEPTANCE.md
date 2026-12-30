@@ -1,10 +1,12 @@
+[中文](ACCEPTANCE.md) | [English](ACCEPTANCE.en.md)
+
 # Sheep FontFix 验收测试记录
 
 - 记录日期：2026-12-27
-- 被测 mod：`sheep.fontfix` 0.1.0（`sheep-fontfix-0.1.0.jar`，Java 8 字节码）
-- loader：sheep-loader 0.9.0 / API 0.9.0（`sheep-mod/.sheep/loader/sheep-agent.jar`，含 `OverlayEngine.affects` 修复，SHA-256 `605c4081aabfb7963de918c3f9e9aac01680903cbd444e4b75cfbde1ae5a7077`）
-- 并行启用的其他 mod：`xuanxing.zh_cn` 2.34.0（玄星汉化 v2.34 转换的数据 mod）
-- 说明：根据用户要求，**不再以任何方式启动游戏进行测试**。本记录中的运行时数据来自该要求之前已完成的一轮完整运行（2024-10-25 构建，03:06–03:07）及更早的初始化/加载界面验证；之后只进行了不启动游戏的离线构建、单元测试、字节码契约检查与扫描。05:57 的隔离 Xvfb 冒烟启动仅显示到加载界面即在收到要求后立即终止，不计入完整运行时验收。
+- 被测模组：`sheep.fontfix` 0.1.0（`sheep-fontfix-0.1.0.jar`，Java 8 字节码）
+- 加载器：`sheep-loader` 0.9.0 / API 0.9.0（`sheep-mod/.sheep/loader/sheep-agent.jar`，含 `OverlayEngine.affects` 修复，SHA-256 `605c4081aabfb7963de918c3f9e9aac01680903cbd444e4b75cfbde1ae5a7077`）
+- 并行启用的其他模组：`xuanxing.zh_cn` 2.34.0（玄星汉化 v2.34 转换的数据模组）
+- 说明：根据用户要求，**不再以任何方式启动游戏进行测试**。本记录中的运行时数据来自该要求之前已完成的一轮完整运行（2024-10-25 构建，03:06–03:07）及更早的初始化/加载界面验证；之后只进行了不启动游戏的离线构建、单元测试、字节码契约检查与扫描。05:57 的隔离 `Xvfb` 冒烟启动仅显示到加载界面即在收到要求后立即终止，不计入完整运行时验收。
 
 ---
 
@@ -17,7 +19,7 @@ cd sheep-mods/fontfix
 mvn -q clean test
 ```
 
-结果：**16 个测试全部通过**（0 failures / 0 errors / 0 skipped），`exit=0`。
+结果：**16 个测试全部通过**（0 失败 / 0 错误 / 0 跳过），`exit=0`。
 
 | 测试类 | 通过数 | 验证内容 |
 |---|---:|---|
@@ -54,7 +56,7 @@ java -jar sheep-mods/fontfix/target/sheep-fontfix-0.1.0.jar scan \
   --json sheep-mods/fontfix/reports/scan-game-and-translation.json
 ```
 
-结果摘要（`reports/scan-game-and-translation.md` / `.json`）：
+结果摘要（`reports/scan-game-and-translation.md` / `.en.md` / `.json`）：
 
 | 指标 | 数值 |
 |---|---:|
@@ -92,18 +94,18 @@ java -jar sheep-mods/fontfix/target/sheep-fontfix-0.1.0.jar scan \
 | `sheep-doctor.sh` | `loader 0.9.0`；`verified 19 installed file(s)`；`mods discovered (direct children): 3`；`mod resolver: 3 enabled, 0 problem(s)`；`Result: OK` |
 | 游戏原始文件 | 未修改：`aoh3.exe` SHA-256 `7621b2a7…` 与安装时记录的哈希一致；Steam `game.jar` SHA-256 `d27fbd4d…` 与 `Age_of_History_3_steam/sheep-mod/.sheep/state.json` 一致 |
 | 内置字体/许可证 | 3 个字体与 2 个 OFL 1.1 全文（SHA-256 见 `THIRD-PARTY-NOTICES.md`） |
-| 翻译 mod 覆盖修复 | `OverlayEngineTest` 单测通过（覆盖无扩展名基础句柄 `rel + "."` / `rel + "_"` 的判断）；loader agent jar 已部署至 `sheep-mod/.sheep/loader/` 并由 `manifest.sha256` 校验通过 |
+| 翻译模组覆盖修复 | `OverlayEngineTest` 单测通过（覆盖无扩展名基础句柄 `rel + "."` / `rel + "_"` 的判断）；加载器代理 jar 已部署至 `sheep-mod/.sheep/loader/` 并由 `manifest.sha256` 校验通过 |
 
 ---
 
 ## 4. 运行时验收记录 — 2024-10-25 构建（`aoh3.exe`）
 
-> 该轮运行发生在 2026-12-27 03:06:42–03:07:24（用户停止启动游戏之前），启用 `SHEEP_FONTFIX_STRESS=1`，加载 `sheep.api` + `sheep.fontfix` + `xuanxing.zh_cn` 三个 mod。原始证据保存于 `reports/runtime-2024-10-25/`：
+> 该轮运行发生在 2026-12-27 03:06:42–03:07:24（用户停止启动游戏之前），启用 `SHEEP_FONTFIX_STRESS=1`，加载 `sheep.api` + `sheep.fontfix` + `xuanxing.zh_cn` 三个模组。原始证据保存于 `reports/runtime-2024-10-25/`：
 > - `game-2024-10-25-stress.log`（完整游戏日志）
-> - `report.json`（运行期诊断报告，退出时由 shutdown hook 写入）
+> - `report.json`（运行期诊断报告，退出时由关闭钩子写入）
 > - `stress-report.json`（`AtlasRepro` 压力实验）
 
-环境：Wine 下 Windows JRE `1.8.0_191`，`defaultCharset=windows-1252`；loader 0.9.0；3 mods active、3 mixin configs。
+环境：Wine 下 Windows JRE `1.8.0_191`，`defaultCharset=windows-1252`；加载器 0.9.0；3 个模组启用、3 个 Mixin 配置。
 
 ### 4.1 关键日志（已保存日志原文摘录）
 
@@ -133,7 +135,7 @@ java -jar sheep-mods/fontfix/target/sheep-fontfix-0.1.0.jar scan \
 | `missingCount` | **0**（运行期无缺失字形） |
 | `fallbackHits` | `game:Roboto-Bold.ttf: 46`，`bundled:NotoSerifSC-Bold.otf: 36`，`game:EBGaramond-ExtraBold.ttf: 19` |
 | 字体实例数 | 9 |
-| UI/军队字体（8 个） | 主字体均为 `game:SourceHanSerifSC-SemiBold.otf`；`glyphs=2821`（预热后创建时快照）；页数均为 1；页大小：size 6 为 1024，其余 15–18 为 2048；单字体创建耗时 237–2140 ms（size 6 首次 2140 ms，其余 237–284 ms） |
+| UI/军队字体（8 个） | 主字体均为 `game:SourceHanSerifSC-SemiBold.otf`；`glyphs=2821`（预热后创建时快照）；页数均为 1；页大小：`size 6` 为 1024，其余 15–18 为 2048；单字体创建耗时 237–2140 ms（`size 6` 首次 2140 ms，其余 237–284 ms） |
 | 地图描边字体（1 个） | `requested=方正粗楷简体.ttf`，`primary=game:方正粗楷简体.ttf`，size 128，`glyphs=133`，`pages=1`，`pageSize=2048`，`fixedWidth=true`，`fixedAdvance=128`，`timeMs=36` |
 | 扫描摘要 | `language=cn_sp, filesRead=7, missingFiles=2, uniqueChars=2821, duplicateKeys=418, continuations=6, encodings={UTF-8=7}` |
 | `uptimeMs` | 27688 |
@@ -142,31 +144,31 @@ java -jar sheep-mods/fontfix/target/sheep-fontfix-0.1.0.jar scan \
 
 - **中文全量覆盖**：本轮汉化语言包唯一字符 2821 全部预热；运行期缺字 0。
 - **内置字库缺字回退**：日志标明 `fallback=3`，`report.json` 的 `fallbackHits` 证明内置 Noto Serif 与游戏自带 Roboto/EBGaramond 回退路径均有实际命中。
-- **地图国名/边框字体**：`loadFontBorder` 钩子成功创建固定字宽 (`fixedAdvance=128`) 的描边字体，133 个预热字形（含 ASCII 可打印、中文标点、全角空格与固定宽度参考字“国”），36 ms 完成。
+- **地图国名/边框字体**：`loadFontBorder` 钩子成功创建固定字宽（`fixedAdvance=128`）的描边字体，133 个预热字形（含 ASCII 可打印、中文标点、全角空格与固定宽度参考字“国”），36 ms 完成。
 - **输入与编码**：输入处理器包装成功；编码探针 `ACTIVE`；游戏自带的随机名文件 `game/randomNames/names/abbr.txt` 在 `windows-1252` 默认字符集下仍读出 `迈松;拉贾布;穆德里克;`（`hasCjk=true`）。
 
 ### 4.3 压力诊断 `stress-report.json`（`SHEEP_FONTFIX_STRESS=1`）
 
 | 场景 | 字符数 | 字号/描边 | 页数（1024²） | 图集 MiB | 耗时 ms | 结果 |
 |---|---:|---|---:|---:|---:|---|
-| `vanilla-eager-1024-size20` | 500 | 20 / 0 | 1 | 4 | 45 | ok，missing=0 |
-| `vanilla-eager-1024-size20` | 2000 | 20 / 0 | 1 | 4 | 182 | ok，missing=0 |
-| `vanilla-eager-1024-size20` | 5000 | 20 / 0 | 3 | 12 | 507 | ok，missing=0 |
-| `vanilla-eager-1024-size20` | 9000 | 20 / 0 | 4 | 16 | 916 | ok，missing=0 |
-| `vanilla-eager-1024-size20` | 20000 | 20 / 0 | 9 | 36 | 2252 | ok，missing=0 |
-| `vanilla-eager-1024-size128-border2` | 200 | 128 / 2 | 3 | 12 | 262 | ok，missing=0 |
-| `vanilla-eager-1024-size128-border2` | 600 | 128 / 2 | 10 | 40 | 610 | ok，missing=0 |
-| `vanilla-eager-1024-size128-border2` | 1200 | 128 / 2 | 19 | 76 | 1168 | ok，missing=0 |
+| `vanilla-eager-1024-size20` | 500 | 20 / 0 | 1 | 4 | 45 | 正常（`missing=0`） |
+| `vanilla-eager-1024-size20` | 2000 | 20 / 0 | 1 | 4 | 182 | 正常（`missing=0`） |
+| `vanilla-eager-1024-size20` | 5000 | 20 / 0 | 3 | 12 | 507 | 正常（`missing=0`） |
+| `vanilla-eager-1024-size20` | 9000 | 20 / 0 | 4 | 16 | 916 | 正常（`missing=0`） |
+| `vanilla-eager-1024-size20` | 20000 | 20 / 0 | 9 | 36 | 2252 | 正常（`missing=0`） |
+| `vanilla-eager-1024-size128-border2` | 200 | 128 / 2 | 3 | 12 | 262 | 正常（`missing=0`） |
+| `vanilla-eager-1024-size128-border2` | 600 | 128 / 2 | 10 | 40 | 610 | 正常（`missing=0`） |
+| `vanilla-eager-1024-size128-border2` | 1200 | 128 / 2 | 19 | 76 | 1168 | 正常（`missing=0`） |
 | `vanilla-incremental-size40-cache-created-before-new-page` | 先缓存后新页（动态 CJK） | 40 / 0 | 1 → 2 | — | 178 | `result=reached`，`cacheAddAfterNewPage=ok` |
 | `sheep-fontfix-composite-lazy-after-cache-created` | 在已创建的缓存上请求 2000 个 CJK 字形 | 实际游戏 UI 字体 | 1 → 1（预留 256 页槽） | — | 180 | `cacheAfterNewPages=ok` |
 
-说明：libGDX 1.10.0 的 `BitmapFontCache.addToCache` 在 `regions.size` 增长时会自动重建 `pageVertices` / `pageIdx` / `pageGlyphIndices` 数组，因此**原版增量缓存崩溃未在该版本复现**（`cacheAddAfterNewPage=ok`）。本 mod 仍通过构造 `BitmapFont` 前预留 256 个页槽 + 渲染线程 `syncGpu()` 保证工作线程字形请求和后续新页不会造成缓存/纹理不一致；压测中 2000 个 CJK 请求全部命中已有预热页（页数 1 → 1），缓存写入正常。高字号（128 + 描边 2）下 1200 字需 19 页（76 MiB 图集），是主要内存风险点。
+说明：libGDX 1.10.0 的 `BitmapFontCache.addToCache` 在 `regions.size` 增长时会自动重建 `pageVertices` / `pageIdx` / `pageGlyphIndices` 数组，因此**原版增量缓存崩溃未在该版本复现**（`cacheAddAfterNewPage=ok`）。本模组仍通过构造 `BitmapFont` 前预留 256 个页槽 + 渲染线程 `syncGpu()` 保证工作线程字形请求和后续新页不会造成缓存/纹理不一致；压测中 2000 个 CJK 请求全部命中已有预热页（页数 1 → 1），缓存写入正常。高字号（128 + 描边 2）下 1200 字需 19 页（76 MiB 图集），是主要内存风险点。
 
 ### 4.4 隔离 Xvfb 冒烟（不干扰用户桌面；已终止）
 
 在用户提出“不要用任何启动游戏的方式测试”之前，曾用隔离 `Xvfb :77`（`LIBGL_ALWAYS_SOFTWARE=1`）启动过一次，仅进行到加载界面：
 
-- 日志显示初始化、3 mods、字体预热、输入包装、编码探针（ACTIVE）、`Game ready (mods active=3, mixin configs=3)` 及后续 8 个 UI/军队/边框字体创建均正常（日志无 ERROR）；
+- 日志显示初始化、3 个模组、字体预热、输入包装、编码探针（`ACTIVE`）、`Game ready (mods active=3, mixin configs=3)` 及后续 8 个 UI/军队/边框字体创建均正常（日志无 `ERROR`）；
 - 截图（`Loading Cities` 界面）中中文加载提示“咕咕叫的不一定是鸽子..”正常渲染，无豆腐块；
 - 收到用户要求后立即终止全部相关进程（游戏、Wine、Xvfb），未进入主菜单/地图，也未计入完整验收结论。
 
@@ -176,11 +178,11 @@ java -jar sheep-mods/fontfix/target/sheep-fontfix-0.1.0.jar scan \
 
 | 项目 | 状态 | 说明 |
 |---|---|---|
-| 2026-12-19 Steam 构建（`game.jar`）实机运行 | **未运行** | 离线字节码契约测试通过（全部目标类/字段/方法存在且描述符一致），`mod.json` 声明支持；因用户禁止任何方式的游戏启动测试，未做运行时验收。旧版 `Age_of_History_3_steam/sheep-mod` 中的 loader 为更早 hash（`1b0783…`），且未安装本 mod；如将来实机测试，需先更新 loader 与 mod。 |
+| 2026-12-19 Steam 构建（`game.jar`）实机运行 | **未运行** | 离线字节码契约测试通过（全部目标类/字段/方法存在且描述符一致），`mod.json` 声明支持；因用户禁止任何方式的游戏启动测试，未做运行时验收。旧版 `Age_of_History_3_steam/sheep-mod` 中的加载器为更早哈希（`1b0783…`），且未安装本模组；如将来实机测试，需先更新加载器与模组。 |
 | 2024-10-21 构建 | **未验证** | 本地不存在该二进制（`/home/sheep_mc/CWR历史时代3/aoh3.exe` 不存在；`CWR_AoH3/aoh3.exe` 与 2024-10-25 为同一 SHA-256）。`GameContractTest` 的契约检查覆盖另外两个可用构建。 |
-| 命名框 IME 实际输入 + `Ctrl+V` 界面交互 | **未完成人工验收** | 代码路径已实现，粘贴清洗逻辑有 4 个单元测试，`AA_Game.initInput` / `Keyboard$Keyboard_Action` 已通过字节码契约；隔离 Xvfb 冒烟只到加载界面。 |
+| 命名框输入法实际输入 + `Ctrl+V` 界面交互 | **未完成人工验收** | 代码路径已实现，粘贴清洗逻辑有 4 个单元测试，`AA_Game.initInput` / `Keyboard$Keyboard_Action` 已通过字节码契约；隔离 Xvfb 冒烟只到加载界面。 |
 | 地图国名实际渲染目视检查（缺字/偏移） | **未完成人工验收** | 地图描边字体成功创建（`fixedAdvance=128`、133 个预热字形、36 ms），`Civilization.setCivName` 钩子与 `prewarmMapName` 逻辑通过字节码契约；未进入实际对局截图确认。 |
-| 原版增量缓存 bug 复现 | **未复现** | libGDX 1.10.0 `BitmapFontCache.addToCache` 已包含页数组扩容逻辑，见 4.3 节；本 mod 的预留页/GPU 同步设计不依赖复现该 bug。 |
+| 原版增量缓存缺陷复现 | **未复现** | libGDX 1.10.0 `BitmapFontCache.addToCache` 已包含页数组扩容逻辑，见 4.3 节；本模组的预留页/GPU 同步设计不依赖复现该缺陷。 |
 
 ---
 
@@ -191,7 +193,7 @@ java -jar sheep-mods/fontfix/target/sheep-fontfix-0.1.0.jar scan \
 3. 进入地图，观察各国国名：中文国名完整、居中无横向偏移；同时检查带有波兰语/立陶宛语等拉丁扩展字母的国名。
 4. 新建/重命名国家或城市时：切换中文输入法输入汉字（如“大汉”）、并尝试 `Ctrl+V` 粘贴 `大汉 帝国` / 含换行文本 / 超长文本（应规范化并截断到 128 字符）；确认命名框与地图标签显示正确。
 5. 退出后查看 `sheep-mod/.sheep/config/sheep.fontfix/report.json`：`missingCount` 应为 0（若出现中文缺字请附 `missing` 列表与日志）；对比 `fallbackHits`。
-6. 在 2026-12-19 Steam 构建上先更新 loader（`sheep-agent-0.9.0-overlay-fix.jar`）并安装 `sheep-fontfix-0.1.0.jar` + `zh-cn-xuanxing-v2.34`，重复步骤 1–5。
+6. 在 2026-12-19 Steam 构建上先更新加载器（旧环境使用 `sheep-agent-0.9.0-overlay-fix.jar`；新环境使用 0.9.3 及以上）并安装 `sheep-fontfix-0.1.0.jar` + `zh-cn-xuanxing-v2.34`，重复步骤 1–5。
 
 ---
 
@@ -199,7 +201,7 @@ java -jar sheep-mods/fontfix/target/sheep-fontfix-0.1.0.jar scan \
 
 | 文件 | 说明 |
 |---|---|
-| `reports/scan-game-and-translation.md` / `.json` | FontScan 最新离线扫描报告（9856 来源，9125 必需 BMP，缺失中文 0，非中文 53，astral 0） |
+| `reports/scan-game-and-translation.md` / `.en.md` / `.json` | FontScan 最新离线扫描报告（9856 来源，9125 必需 BMP，缺失中文 0，非中文 53，辅助平面 0） |
 | `reports/runtime-2024-10-25/game-2024-10-25-stress.log` | 2024-10-25 构建完整运行日志（含压力实验、字体加载、探针、关闭） |
 | `reports/runtime-2024-10-25/report.json` | 同轮运行退出时写出的诊断报告（`missingCount: 0` 等） |
 | `reports/runtime-2024-10-25/stress-report.json` | 同轮 `AtlasRepro` 压力实验 JSON |

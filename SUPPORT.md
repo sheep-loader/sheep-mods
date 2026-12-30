@@ -1,21 +1,19 @@
-# Support
+[中文](SUPPORT.md) | [English](SUPPORT.en.md)
 
-## Getting help
+# 支持
 
-1. Read the [README](README.md) and [`fontfix/README.md`](fontfix/README.md);
-   check the release assets and `.sha256` files on
-   [GitHub Releases](https://github.com/sheep-loader/sheep-mods/releases).
-2. Search existing [Issues](https://github.com/sheep-loader/sheep-mods/issues)
-   before opening a new one.
-3. Open a bug report or feature request using the issue templates and include:
-   - mod name and version, `sheep-loader` version and game build;
-   - exact steps to reproduce and expected/actual behavior;
-   - relevant `sheep-mod/.sheep/logs/latest.log` lines (redact personal paths).
-4. For security reports, follow [SECURITY.md](SECURITY.md) instead of opening a
-   public issue.
+## 获取帮助
 
-## Not supported
+1. 阅读[项目说明](README.md)和 [FontFix 文档](fontfix/README.md)；在 [GitHub Releases](https://github.com/sheep-loader/sheep-mods/releases) 查看发布资产与 `.sha256` 文件。
+2. 提交新议题前，先搜索已有的[议题列表](https://github.com/sheep-loader/sheep-mods/issues)。
+3. 使用议题模板提交缺陷报告或功能请求，并包含：
+   - 模组名称与版本、`sheep-loader` 版本和游戏构建；
+   - 精确的复现步骤以及预期/实际行为；
+   - 相关的 `sheep-mod/.sheep/logs/latest.log` 日志行（请隐去个人路径）。
+4. 安全报告请遵循[安全策略](SECURITY.md)，不要提交公开议题。
 
-- Redistributing game files, modified game binaries, or paid content.
-- Issues caused by unrelated third-party mods or edited release archives.
-- Requests to remove required attribution/license notices.
+## 不支持
+
+- 再分发游戏文件、修改后的游戏二进制文件或付费内容。
+- 由无关第三方模组或被篡改的发布归档导致的问题。
+- 移除必需署名或许可证声明的请求。

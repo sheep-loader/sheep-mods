@@ -1,30 +1,24 @@
-# Security Policy
+[中文](SECURITY.md) | [English](SECURITY.en.md)
 
-## Supported versions
+# 安全策略
 
-Security fixes are provided for the latest published release of `sheep-mods`
-(see [Releases](https://github.com/sheep-loader/sheep-mods/releases)).
+## 支持的版本
 
-## Reporting a vulnerability
+安全修复仅面向 `sheep-mods` 最新已发布版本提供（见[发布页面](https://github.com/sheep-loader/sheep-mods/releases)）。
 
-Please do **not** open a public issue for security vulnerabilities. Use
-GitHub's private vulnerability reporting on the **Security** tab of this
-repository, or contact the maintainer `@sheep-mc` (QQ: `2138896671`) if private
-reporting is unavailable.
+## 报告漏洞
 
-Please include:
+请**不要**为安全漏洞提交公开议题。请使用本仓库 **Security**（安全）标签页中的 GitHub 私密漏洞报告功能；若无法使用，请联系维护者 `@sheep-mc`（QQ：`2138896671`）。
 
-- affected mod / release asset and version;
-- reproduction steps or a proof of concept;
-- impact assessment and any suggested fix.
+请附上：
 
-Do not attach game binaries, copyrighted game assets, personal data, or private
-signing keys. The maintainer will acknowledge the report as soon as possible
-and coordinate disclosure after a fix is available.
+- 受影响的模组/发布资产及版本；
+- 复现步骤或概念验证；
+- 影响评估以及任何建议修复方案。
 
-## Scope
+请勿附带游戏二进制文件、受版权保护的游戏资源、个人数据或私有签名密钥。维护者会尽快确认收到报告，并在修复发布后协调披露。
 
-In scope: flaws in the FontFix mod, translation data mod packaging scripts,
-release automation, bundled third-party notices, or download/checksum integrity.
-Issues in the game itself or in third-party mods should be reported to their
-respective maintainers.
+## 范围
+
+纳入范围：FontFix 模组、汉化数据模组打包脚本、发布自动化、随附的第三方声明或下载/校验和完整性中的缺陷。
+游戏本体或第三方模组的问题应报告给相应维护者。
