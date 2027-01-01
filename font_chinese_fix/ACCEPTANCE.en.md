@@ -15,7 +15,7 @@
 Command:
 
 ```bash
-cd sheep-mods/fontfix
+cd sheep-mods/font_chinese_fix
 mvn -q clean test
 ```
 
@@ -48,12 +48,12 @@ Java 8 compatibility: `sheep/fontfix/FontFix.class` bytecode version `major=52, 
 Command (final report):
 
 ```bash
-java -jar sheep-mods/fontfix/target/sheep-fontfix-0.1.0.jar scan \
+java -jar sheep-mods/font_chinese_fix/target/sheep-fontfix-0.1.0.jar scan \
   --game-dir /home/sheep_mc/aoh3-system \
   --extra "/home/sheep_mc/Downloads/中文汉化补全v2.34（玄星汉化）Simplified_Chinese_Translation.zip" \
   --lang cn_sp,cn_tr --include-map \
-  --out sheep-mods/fontfix/reports/scan-game-and-translation.md \
-  --json sheep-mods/fontfix/reports/scan-game-and-translation.json
+  --out sheep-mods/font_chinese_fix/reports/scan-game-and-translation.md \
+  --json sheep-mods/font_chinese_fix/reports/scan-game-and-translation.json
 ```
 
 Result summary (`reports/scan-game-and-translation.md` / `.en.md` / `.json`):

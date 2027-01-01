@@ -16,7 +16,7 @@
 ## 验证
 
 <!-- 列出执行的命令与结果，例如： -->
-<!-- - [ ] `mvn -f fontfix/pom.xml test` -->
+<!-- - [ ] `mvn -f font_chinese_fix/pom.xml test` -->
 <!-- - [ ] `bash scripts/package.sh` 且 `.sha256` 校验通过 -->
 
 ## 检查清单

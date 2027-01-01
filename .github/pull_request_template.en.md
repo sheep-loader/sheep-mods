@@ -16,7 +16,7 @@
 ## Verification
 
 <!-- List the commands you ran and their results, for example: -->
-<!-- - [ ] `mvn -f fontfix/pom.xml test` -->
+<!-- - [ ] `mvn -f font_chinese_fix/pom.xml test` -->
 <!-- - [ ] `bash scripts/package.sh` with `.sha256` verification passed -->
 
 ## Checklist

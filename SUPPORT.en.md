@@ -4,7 +4,7 @@
 
 ## Getting help
 
-1. Read the [README](README.en.md) and the [FontFix documentation](fontfix/README.en.md);
+1. Read the [README](README.en.md) and the [FontFix documentation](font_chinese_fix/README.en.md);
    check the release assets and `.sha256` files on
    [GitHub Releases](https://github.com/sheep-loader/sheep-mods/releases).
 2. Search existing [Issues](https://github.com/sheep-loader/sheep-mods/issues)

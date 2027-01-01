@@ -155,7 +155,7 @@ java -jar downloads/sheep-fontfix-0.1.0.jar scan \
   --out scan.md --json scan.json
 ```
 
-Or use the wrapper script: `bash sheep-mods/fontfix/scripts/font-scan.sh --help` (Windows: `scripts\font-scan.bat`).
+Or use the wrapper script: `bash sheep-mods/font_chinese_fix/scripts/font-scan.sh --help` (Windows: `scripts\font-scan.bat`).
 
 | Option | Description |
 |---|---|
@@ -186,14 +186,14 @@ These 53 non-Chinese characters are covered at runtime by the game's own `Roboto
 - Maven 3.9+, JDK 8+ (`maven-compiler-plugin` uses `--release 8` to cross-compile to Java 8 bytecode on the local JDK);
 - Local Maven repository contains `com.badlogicgames.gdx:gdx:1.10.0` and `com.badlogicgames.gdx:gdx-freetype:1.10.0` (`provided`);
 - Loader dependency jars:
-  - `sheep-mod/.sheep/loader/sheep-agent.jar` (defaults to `../../sheep-mod/...` relative to `sheep-mods/fontfix`, i.e. `sheep-mod` in the game root)
+  - `sheep-mod/.sheep/loader/sheep-agent.jar` (defaults to `../../sheep-mod/...` relative to `sheep-mods/font_chinese_fix`, i.e. `sheep-mod` in the game root)
   - `sheep-mod/.sheep/lib/sponge-mixin-0.15.5.jar`
   - Paths can be overridden with environment variables `SHEEP_AGENT_JAR` and `SHEEP_MIXIN_JAR`.
 
 ### Commands
 
 ```bash
-cd sheep-mods/fontfix
+cd sheep-mods/font_chinese_fix
 
 # Compile + run all unit tests (16 tests)
 mvn test
@@ -266,7 +266,7 @@ Unit tests (`src/test/java`, 16 total):
 ## 9. Directory structure
 
 ```
-sheep-mods/fontfix/
+sheep-mods/font_chinese_fix/
 ├── pom.xml                     Maven build (Java 8 bytecode, gdx 1.10.0 provided, JUnit 5)
 ├── README.md / README.en.md    This file (Chinese / English)
 ├── ACCEPTANCE.md / ACCEPTANCE.en.md  Acceptance record (including outstanding items)

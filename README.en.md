@@ -7,11 +7,13 @@
 
 This repository contains three independently installable sheep-loader mods, conversion/build scripts, and an offline font scan tool. **Release artifacts are distributed exclusively through [GitHub Releases](https://github.com/sheep-loader/sheep-mods/releases/latest) and are no longer committed to the git repository**; the local `release/` directory is only for development and verification and is ignored by `.gitignore`.
 
+> **Notice regarding 团协会:** This repository and its Chinese font fix mod FontFix (located in `font_chinese_fix/`) have nothing whatsoever to do with 团协会 (Tuan Association). They are not a 团协会 project and are not maintained, funded, or endorsed by it.
+
 | Directory / file | Description |
 |---|---|
 | `zh-cn-xuanxing-v2.34/` | Data mod converted from Xuanxing Chinese Translation v2.34 (`xuanxing.zh_cn` 2.34.0): 912 `game/` overlay files (copied byte-for-byte) + 3 `lang/` merged-channel language files + `.meta/` original package metadata and `NOTICE.md` |
 | `8218/` | 8218 easter egg trigger data mod (`easter.8218` 1.0.0, `mod.json` only; requires loader 0.9.2) |
-| `fontfix/` | Independently implemented Chinese font/glyph fix mod (`sheep.fontfix` 0.1.0): source, tests, build scripts, documentation, and scan reports; see [FontFix documentation](fontfix/README.en.md) and [acceptance record](fontfix/ACCEPTANCE.en.md) |
+| `font_chinese_fix/` | Independently implemented Chinese font/glyph fix mod (`sheep.fontfix` 0.1.0): source, tests, build scripts, documentation, and scan reports; see [FontFix documentation](font_chinese_fix/README.en.md) and [acceptance record](font_chinese_fix/ACCEPTANCE.en.md) |
 | `tools/build_translation_mod.py` | Script that regenerates the translation mod directory and release zip from the original translation zip (read-only for the source package; contents are not modified) |
 | `scripts/package.sh` | One-step local build of all reproducible release artifacts into `release/` and verification of `.sha256` files |
 | `release/` | Local packaging output directory (ignored, not committed); official assets are on GitHub Releases |
@@ -77,14 +79,14 @@ Script behavior:
 ### FontFix
 
 ```bash
-cd sheep-mods/fontfix
+cd sheep-mods/font_chinese_fix
 mvn test                         # 16 unit/contract tests
 bash scripts/build.sh --install  # clean + test + build + copy to release/ and sheep-mod/sheep-fontfix.jar
 bash scripts/package.sh --install  # additionally generates source zip (all in release/; legacy compatibility jar is included when an old local loader is present)
 
 cd sheep-mods
 bash scripts/package.sh          # build FontFix, translation zip, and 8218 jar into release/ and verify .sha256
-bash fontfix/scripts/font-scan.sh --help # offline character set/font coverage scan CLI
+bash font_chinese_fix/scripts/font-scan.sh --help # offline character set/font coverage scan CLI
 ```
 
 ### Release
@@ -93,17 +95,17 @@ Pushing a `v*` tag (e.g. `v2026.12.27`) or manually triggering `.github/workflow
 
 Repository policy files: see [contributing guidelines](CONTRIBUTING.en.md), [security policy](SECURITY.en.md), [support channels](SUPPORT.en.md), and [code of conduct](CODE_OF_CONDUCT.en.md).
 
-For full FontFix features, configuration, compatibility, known limitations, and troubleshooting, see [FontFix documentation](fontfix/README.en.md); for third-party OFL font notices, see [third-party notices](fontfix/THIRD-PARTY-NOTICES.md).
+For full FontFix features, configuration, compatibility, known limitations, and troubleshooting, see [FontFix documentation](font_chinese_fix/README.en.md); for third-party OFL font notices, see [third-party notices](font_chinese_fix/THIRD-PARTY-NOTICES.md).
 
 ## Compatibility and acceptance status (summary)
 
 | Item | Status |
 |---|---|
-| Game build 2024-10-25 (`aoh3.exe`, SHA-256 `7621b2a7…`) | Full runtime acceptance completed for FontFix + translation mod (logs, `report.json`, `stress-report.json` stored in `fontfix/reports/runtime-2024-10-25/`) |
+| Game build 2024-10-25 (`aoh3.exe`, SHA-256 `7621b2a7…`) | Full runtime acceptance completed for FontFix + translation mod (logs, `report.json`, `stress-report.json` stored in `font_chinese_fix/reports/runtime-2024-10-25/`) |
 | Game build 2026-12-19 (Steam `game.jar`, SHA-256 `d27fbd4d…`) | Offline bytecode contract verification passed; no further game launch testing per user request |
 | Game build 2024-10-21 | Declared in `mod.json`; no local binary, not verified |
 | Java runtime | Tested with the game's bundled JRE 1.8.0_191; mod targets Java 8 bytecode (`major 52`) |
 | No game file modifications | `aoh3.exe`, `game.jar`, `jre/`, and other original files are untouched; mods and configuration are loaded only through the `sheep-mod` directory |
 | Compliance | FontFix is an independent implementation with no Finality Framework code, bundling only OFL 1.1 Noto fonts and licenses; translation text/fonts are redistributed as-is under CC BY-NC-SA 4.0 |
 
-Detailed records, outstanding items (Steam real-game run, 2024-10-21, manual visual acceptance of naming box IME/`Ctrl+V` and map country names), and the follow-up manual acceptance checklist are in the [acceptance record](fontfix/ACCEPTANCE.en.md).
+Detailed records, outstanding items (Steam real-game run, 2024-10-21, manual visual acceptance of naming box IME/`Ctrl+V` and map country names), and the follow-up manual acceptance checklist are in the [acceptance record](font_chinese_fix/ACCEPTANCE.en.md).

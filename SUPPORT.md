@@ -4,7 +4,7 @@
 
 ## 获取帮助
 
-1. 阅读[项目说明](README.md)和 [FontFix 文档](fontfix/README.md)；在 [GitHub Releases](https://github.com/sheep-loader/sheep-mods/releases) 查看发布资产与 `.sha256` 文件。
+1. 阅读[项目说明](README.md)和 [FontFix 文档](font_chinese_fix/README.md)；在 [GitHub Releases](https://github.com/sheep-loader/sheep-mods/releases) 查看发布资产与 `.sha256` 文件。
 2. 提交新议题前，先搜索已有的[议题列表](https://github.com/sheep-loader/sheep-mods/issues)。
 3. 使用议题模板提交缺陷报告或功能请求，并包含：
    - 模组名称与版本、`sheep-loader` 版本和游戏构建；

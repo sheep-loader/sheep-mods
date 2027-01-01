@@ -16,7 +16,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <gdx.version>1.10.0</gdx.version>
     <junit.version>5.10.2</junit.version>
-    <!-- Paths are relative to this project (sheep-mods/fontfix). Override on the command line if needed. -->
+    <!-- Paths are relative to this project (sheep-mods/font_chinese_fix). Override on the command line if needed. -->
     <sheep.agent.jar>${project.basedir}/../../sheep-mod/.sheep/loader/sheep-agent.jar</sheep.agent.jar>
     <sheep.mixin.jar>${project.basedir}/../../sheep-mod/.sheep/lib/sponge-mixin-0.15.5.jar</sheep.mixin.jar>
   </properties>

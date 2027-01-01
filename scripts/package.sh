@@ -10,7 +10,7 @@ rm -rf release
 mkdir -p release
 
 # FontFix jar + source zip (+ sha256 sidecars); forwards --skip-tests.
-bash fontfix/scripts/package.sh "$@"
+bash font_chinese_fix/scripts/package.sh "$@"
 
 # Data mods are zipped deterministically from the committed mod directories.
 python3 tools/package_release.py 8218 release/8218.jar

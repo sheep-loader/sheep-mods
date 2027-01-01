@@ -7,11 +7,13 @@
 
 本仓库包含三个可独立安装的 sheep-loader 模组、转换/构建脚本与离线字体扫描工具。**发布产物统一通过 [GitHub Releases](https://github.com/sheep-loader/sheep-mods/releases/latest) 分发，不再提交到 git 仓库**；本地 `release/` 目录仅用于开发和校验，已被 `.gitignore` 忽略。
 
+> **与团协会无关声明：** 本仓库及其中文字体修复模组 FontFix（位于 `font_chinese_fix/`）与团协会没有任何关系（没有半毛钱关系），不是团协会的项目，也不受其维护、资助或背书。
+
 | 目录 / 文件 | 说明 |
 |---|---|
 | `zh-cn-xuanxing-v2.34/` | 玄星汉化 v2.34 转换的数据模组（`xuanxing.zh_cn` 2.34.0）：912 个 `game/` 覆盖文件（按原字节复制）+ 3 个 `lang/` 合并通道语言文件 + `.meta/` 原包元数据与 `NOTICE.md` |
 | `8218/` | 8218 彩蛋触发数据模组（`easter.8218` 1.0.0，仅 `mod.json`；需要加载器 0.9.2） |
-| `fontfix/` | 独立实现的中文字体/字库修复模组（`sheep.fontfix` 0.1.0）：源码、测试、构建脚本、文档与扫描报告；详见 [FontFix 说明](fontfix/README.md) 与 [验收记录](fontfix/ACCEPTANCE.md) |
+| `font_chinese_fix/` | 独立实现的中文字体/字库修复模组（`sheep.fontfix` 0.1.0）：源码、测试、构建脚本、文档与扫描报告；详见 [FontFix 说明](font_chinese_fix/README.md) 与 [验收记录](font_chinese_fix/ACCEPTANCE.md) |
 | `tools/build_translation_mod.py` | 从原始汉化 zip 重新生成汉化模组目录与发布 zip 的脚本（原包只读，不修改内容） |
 | `scripts/package.sh` | 本地一键构建全部可复现发布产物到 `release/` 并校验 `.sha256` |
 | `release/` | 本地打包输出目录（已忽略，不提交）；正式资产在 GitHub Releases |
@@ -77,14 +79,14 @@ python3 sheep-mods/tools/build_translation_mod.py \
 ### FontFix
 
 ```bash
-cd sheep-mods/fontfix
+cd sheep-mods/font_chinese_fix
 mvn test                         # 16 个单元/契约测试
 bash scripts/build.sh --install  # 清理 + 测试 + 构建 + 复制到 release/ 与 sheep-mod/sheep-fontfix.jar
 bash scripts/package.sh --install  # 额外生成源码 zip（均在 release/；本地存在旧加载器时附带历史兼容 jar）
 
 cd sheep-mods
 bash scripts/package.sh          # 构建 FontFix、汉化 zip、8218 jar 到 release/ 并校验 .sha256
-bash fontfix/scripts/font-scan.sh --help # 离线字符集/字体覆盖扫描命令行工具
+bash font_chinese_fix/scripts/font-scan.sh --help # 离线字符集/字体覆盖扫描命令行工具
 ```
 
 ### 发布
@@ -93,17 +95,17 @@ bash fontfix/scripts/font-scan.sh --help # 离线字符集/字体覆盖扫描命
 
 仓库规范文件：贡献说明见[贡献指南](CONTRIBUTING.md)，安全问题见[安全策略](SECURITY.md)，支持渠道见[支持说明](SUPPORT.md)，行为准则见[行为准则](CODE_OF_CONDUCT.md)。
 
-FontFix 的完整功能、配置、兼容性、已知限制与故障排查见 [FontFix 文档](fontfix/README.md)；第三方 OFL 字体声明见[第三方组件声明](fontfix/THIRD-PARTY-NOTICES.md)。
+FontFix 的完整功能、配置、兼容性、已知限制与故障排查见 [FontFix 文档](font_chinese_fix/README.md)；第三方 OFL 字体声明见[第三方组件声明](font_chinese_fix/THIRD-PARTY-NOTICES.md)。
 
 ## 兼容性与验收状态（摘要）
 
 | 项目 | 状态 |
 |---|---|
-| 游戏构建 2024-10-25（`aoh3.exe`，SHA-256 `7621b2a7…`） | FontFix + 汉化模组已完成完整运行时验收（日志、`report.json`、`stress-report.json` 存于 `fontfix/reports/runtime-2024-10-25/`） |
+| 游戏构建 2024-10-25（`aoh3.exe`，SHA-256 `7621b2a7…`） | FontFix + 汉化模组已完成完整运行时验收（日志、`report.json`、`stress-report.json` 存于 `font_chinese_fix/reports/runtime-2024-10-25/`） |
 | 游戏构建 2026-12-19（Steam `game.jar`，SHA-256 `d27fbd4d…`） | 离线字节码契约校验通过；按用户要求未再进行游戏启动实测 |
 | 游戏构建 2024-10-21 | `mod.json` 已声明；本地无二进制，未验证 |
 | Java 运行时 | 游戏自带 JRE 1.8.0_191 实测；模组为 Java 8 字节码（`major 52`） |
 | 不修改游戏文件 | `aoh3.exe`、`game.jar`、`jre/` 等原始文件未改动；仅通过 `sheep-mod` 目录加载模组与配置 |
 | 合规 | FontFix 独立实现，无 Finality Framework 代码，仅捆绑 OFL 1.1 的 Noto 字体及许可证；汉化文本/字体按 CC BY-NC-SA 4.0 原样分发 |
 
-详细记录、未完成项（Steam 实机、2024-10-21、命名框输入法与 `Ctrl+V` 及地图国名目视人工验收）及后续人工验收清单见[验收记录](fontfix/ACCEPTANCE.md)。
+详细记录、未完成项（Steam 实机、2024-10-21、命名框输入法与 `Ctrl+V` 及地图国名目视人工验收）及后续人工验收清单见[验收记录](font_chinese_fix/ACCEPTANCE.md)。

@@ -21,13 +21,13 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-          cache-dependency-path: fontfix/pom.xml
+          cache-dependency-path: font_chinese_fix/pom.xml
 
       - name: Prepare build-time loader jars
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          deps="$RUNNER_TEMP/fontfix-deps"
+          deps="$RUNNER_TEMP/font_chinese_fix-deps"
           mkdir -p "$deps"
           gh release download v2026.12.27 --repo "$GITHUB_REPOSITORY" \
             --pattern sheep-agent-0.9.0-overlay-fix.jar --dir "$deps"
@@ -37,7 +37,7 @@ jobs:
           echo "SHEEP_MIXIN_JAR=$deps/sponge-mixin.jar" >> "$GITHUB_ENV"
 
       - name: Test FontFix
-        run: mvn -B -f fontfix/pom.xml -Dsheep.agent.jar="$SHEEP_AGENT_JAR" -Dsheep.mixin.jar="$SHEEP_MIXIN_JAR" clean test
+        run: mvn -B -f font_chinese_fix/pom.xml -Dsheep.agent.jar="$SHEEP_AGENT_JAR" -Dsheep.mixin.jar="$SHEEP_MIXIN_JAR" clean test
 
       - name: Validate Python tooling and mod manifests
         run: |
@@ -48,7 +48,7 @@ jobs:
           for path in (
               "8218/mod.json",
               "zh-cn-xuanxing-v2.34/mod.json",
-              "fontfix/src/main/resources/mod.json",
+              "font_chinese_fix/src/main/resources/mod.json",
           ):
               data = json.loads(Path(path).read_text(encoding="utf-8"))
               for key in ("id", "version"):

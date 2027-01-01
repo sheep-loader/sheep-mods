@@ -155,7 +155,7 @@ java -jar downloads/sheep-fontfix-0.1.0.jar scan \
   --out scan.md --json scan.json
 ```
 
-或使用包装脚本：`bash sheep-mods/fontfix/scripts/font-scan.sh --help`（Windows：`scripts\font-scan.bat`）。
+或使用包装脚本：`bash sheep-mods/font_chinese_fix/scripts/font-scan.sh --help`（Windows：`scripts\font-scan.bat`）。
 
 | 参数 | 说明 |
 |---|---|
@@ -186,14 +186,14 @@ java -jar downloads/sheep-fontfix-0.1.0.jar scan \
 - Maven 3.9+，JDK 8+（`maven-compiler-plugin` 使用 `--release 8`，在本机 JDK 上交叉编译为 Java 8 字节码）；
 - 本地 Maven 仓库包含 `com.badlogicgames.gdx:gdx:1.10.0`、`com.badlogicgames.gdx:gdx-freetype:1.10.0`（`provided`）；
 - 加载器依赖 jar：
-  - `sheep-mod/.sheep/loader/sheep-agent.jar`（默认相对 `sheep-mods/fontfix` 的 `../../sheep-mod/...`，即游戏根目录下的 `sheep-mod`）
+  - `sheep-mod/.sheep/loader/sheep-agent.jar`（默认相对 `sheep-mods/font_chinese_fix` 的 `../../sheep-mod/...`，即游戏根目录下的 `sheep-mod`）
   - `sheep-mod/.sheep/lib/sponge-mixin-0.15.5.jar`
   - 可通过环境变量 `SHEEP_AGENT_JAR`、`SHEEP_MIXIN_JAR` 覆盖路径。
 
 ### 命令
 
 ```bash
-cd sheep-mods/fontfix
+cd sheep-mods/font_chinese_fix
 
 # 编译 + 运行全部单元测试（16 个测试）
 mvn test
@@ -266,7 +266,7 @@ bash ../scripts/package.sh
 ## 9. 目录结构
 
 ```
-sheep-mods/fontfix/
+sheep-mods/font_chinese_fix/
 ├── pom.xml                     Maven 构建（Java 8 字节码、gdx 1.10.0 provided、JUnit 5）
 ├── README.md / README.en.md    本文件（中文 / 英文）
 ├── ACCEPTANCE.md / ACCEPTANCE.en.md  验收记录（含未完成项）

@@ -14,7 +14,7 @@
 
 ```bash
 # FontFix：编译并运行单元/契约测试
-cd fontfix
+cd font_chinese_fix
 mvn test
 
 # 将所有可复现的发布资产生成到 ../release/（已被 git 忽略）
@@ -28,7 +28,7 @@ bash scripts/package.sh --skip-tests
 
 ## 第三方内容
 
-- FontFix 内置 Noto 字体，采用 SIL Open Font License 1.1；请保持[第三方组件声明](fontfix/THIRD-PARTY-NOTICES.md)及许可证文件完整不变。
+- FontFix 内置 Noto 字体，采用 SIL Open Font License 1.1；请保持[第三方组件声明](font_chinese_fix/THIRD-PARTY-NOTICES.md)及许可证文件完整不变。
 - 玄星汉化转换包按 CC BY-NC-SA 4.0 分发，原始署名位于 `zh-cn-xuanxing-v2.34/.meta/NOTICE.md`；请勿移除署名或重新许可。
 - 不要添加你无权分发的代码或资产。
 

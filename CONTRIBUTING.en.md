@@ -16,7 +16,7 @@ Thanks for your interest in `sheep-mods`.
 
 ```bash
 # FontFix: compile and run the unit/contract tests
-cd fontfix
+cd font_chinese_fix
 mvn test
 
 # Build all reproducible release assets into ../release/ (ignored by git)
@@ -33,7 +33,7 @@ bash scripts/package.sh --skip-tests
 ## Third-party content
 
 - FontFix bundles Noto fonts under the SIL Open Font License 1.1; keep the
-  [third-party notices](fontfix/THIRD-PARTY-NOTICES.md) and license files
+  [third-party notices](font_chinese_fix/THIRD-PARTY-NOTICES.md) and license files
   intact.
 - The Xuanxing translation pack is distributed under CC BY-NC-SA 4.0 with the
   original attribution in `zh-cn-xuanxing-v2.34/.meta/NOTICE.md`; do not remove
